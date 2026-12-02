@@ -225,6 +225,26 @@ section { position: relative; }
   background-clip: text;
   color: transparent;
 }
+.landing-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.landing-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 16px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.landing-socials a:hover { color: var(--accent); border-color: var(--accent); }
 .landing-info h3 { font-size: clamp(16px, 1.6vw, 24px); font-weight: 300; color: var(--accent); }
 .landing-role { display: grid; font-size: clamp(36px, 4.6vw, 80px); font-weight: 600; line-height: 1; }
 .role-line { display: block; transition: opacity 0.4s, transform 0.4s, filter 0.4s; }
