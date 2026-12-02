@@ -183,6 +183,11 @@ section { position: relative; }
   height: 100vh;
   height: 100svh;
   min-height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 6vw, 100px);
+  padding: 0 var(--gutter);
 }
 .landing::before {
   content: '';
@@ -199,13 +204,8 @@ section { position: relative; }
 }
 .landing-intro,
 .landing-info {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
   transition: opacity 1.2s ease, transform 1.2s ease;
 }
-.landing-intro { left: calc(var(--gutter) + 4vw); }
-.landing-info { right: calc(var(--gutter) + 4vw); }
 .landing-intro h2 {
   font-size: clamp(16px, 1.6vw, 24px);
   font-weight: 300;
@@ -235,45 +235,18 @@ section { position: relative; }
 }
 
 /* animasi masuk setelah loader selesai */
-html.js body:not(.loaded) .landing-intro { opacity: 0; transform: translate(-40px, -50%); }
-html.js body:not(.loaded) .landing-info { opacity: 0; transform: translate(40px, -50%); }
-
-.scroll-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 28px;
-  transform: translateX(-50%);
-  width: 22px;
-  height: 36px;
-  border: 1px solid var(--muted);
-  border-radius: 12px;
-}
-.scroll-hint span {
-  position: absolute;
-  left: 50%;
-  top: 7px;
-  width: 3px;
-  height: 7px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--accent);
-  animation: scroll-dot 1.6s ease-in-out infinite;
-}
-@keyframes scroll-dot {
-  0% { opacity: 0; transform: translateY(0); }
-  40% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(12px); }
-}
+html.js body:not(.loaded) .landing-intro { opacity: 0; transform: translateX(-40px); }
+html.js body:not(.loaded) .landing-info { opacity: 0; transform: translateX(40px); }
 
 /* ---------- About ---------- */
 .about {
-  min-height: 100vh;
+  min-height: auto;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding: 120px var(--gutter);
+  justify-content: center;
+  padding: 80px var(--gutter);
 }
-.about-me { width: min(50%, 640px); margin-right: 4vw; }
+.about-me { width: min(680px, 100%); }
 .title {
   font-size: 14px;
   letter-spacing: 0.3em;
@@ -640,10 +613,8 @@ html:not(.light) .tech-grid li.invert-dark img { filter: invert(1); }
   .nav-email, .social-rail, .resume-btn { display: none; }
   .nav-links { gap: 22px; }
 
-  .landing-intro,
-  .landing-info { left: var(--gutter); right: var(--gutter); transform: none; }
-  .landing-intro { top: 15%; }
-  .landing-info { top: auto; bottom: 12%; text-align: right; }
+  .landing { flex-direction: column; gap: 24px; text-align: center; }
+  .landing-info { text-align: center; }
   html.js body:not(.loaded) .landing-intro { transform: translateY(-30px); }
   html.js body:not(.loaded) .landing-info { transform: translateY(30px); }
 
@@ -674,7 +645,6 @@ html:not(.light) .tech-grid li.invert-dark img { filter: invert(1); }
 
 /* ---------- Tablet (portrait) ---------- */
 @media (min-width: 601px) and (max-width: 900px), (min-width: 601px) and (max-width: 1199px) and (orientation: portrait) {
-  .landing-intro { top: 13%; }
   .landing-intro h1 { font-size: clamp(56px, 8.5vw, 96px); }
   .landing-intro h2, .landing-info h3 { font-size: clamp(18px, 2.4vw, 26px); }
   .landing-role { font-size: clamp(48px, 7vw, 80px); }
@@ -731,15 +701,12 @@ html:not(.light) .tech-grid li.invert-dark img { filter: invert(1); }
 
 /* HP landscape: layar pendek, teks landing jangan sampai tumpang tindih */
 @media (max-height: 500px) and (orientation: landscape) and (max-width: 900px) {
-  .landing { min-height: 320px; }
-  .landing-intro { top: 20%; }
+  .landing { min-height: 320px; gap: 16px; }
   .landing-intro h1 { font-size: 36px; }
-  .landing-info { bottom: 8%; }
   .landing-role { font-size: 30px; }
-  .scroll-hint { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .scroll-hint span, .career-dot { animation: none; }
+  .career-dot { animation: none; }
 }
