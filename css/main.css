@@ -450,6 +450,61 @@ html.js body:not(.loaded) .landing-info { opacity: 0; transform: translateX(40px
 .work-title p { font-size: 14px; color: var(--muted); margin-top: 4px; }
 .work-info h5 { font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 .work-info > p { font-size: 15px; line-height: 1.6; }
+.work-group-label {
+  writing-mode: vertical-rl;
+  align-self: center;
+  flex-shrink: 0;
+  padding: 0 24px;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+}
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+  animation: pulse-dot 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.live-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #22c55e;
+  border: 1px solid #22c55e;
+  border-radius: 4px;
+  padding: 1px 6px;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+.visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 6px 14px;
+  transition: background 0.2s, color 0.2s;
+  width: fit-content;
+}
+.visit-btn:hover { background: var(--accent); color: var(--bg); }
 .work-image {
   position: relative;
   display: block;
