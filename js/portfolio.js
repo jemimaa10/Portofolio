@@ -6,6 +6,7 @@ const projectDetails = {
     title: 'Game Session Manager',
     category: 'Project 01 · Web Application',
     description: 'Tuliskan deskripsi proyek pertama kamu di sini. Jelaskan tujuan, fitur, teknologi, dan hasil proyek.',
+    github: 'https://github.com/Jessssswill/PlayHub-SoftwareArchitecture',
     images: [
       'images/project1-1.png',
       'images/project1-2.png',
@@ -18,6 +19,7 @@ const projectDetails = {
     title: 'LetsMeet',
     category: 'Project 02 · AI-Powered Event Sponsorship Platform',
     description: 'An AI-powered platform that connects event organizers with sponsors, built collaboratively as a campus team project.',
+    github: 'https://github.com/jeremzhg/LetsMeet',
     images: [
       'images/project2-1.png',
       'images/project2-2.png',
@@ -30,6 +32,7 @@ const projectDetails = {
     title: 'mediaVault',
     category: 'Project 03 · Cross-Platform Media Monitoring App',
     description: 'An application for monitoring media across multiple platforms in one place, built collaboratively as a campus team project.',
+    github: 'https://github.com/Agerbav/mediaVault',
     images: [
       'images/project3-1.png',
       'images/project3-2.png',
@@ -41,6 +44,7 @@ const projectDetails = {
   'proj-4': {
     title: 'AUTO18',
     category: 'Project 04 · Used Car Showroom Web App',
+    github: 'https://github.com/jemimaa10/Jual-beli-mobil',
     description: 'A web app for a used car showroom that covers both sides of the business. Buyers browse a car marketplace with detailed filters, inspection reports, a credit simulator, and test drive booking. Sellers get an instant price estimate and a 3-step sell or trade-in form. Behind it is a showroom panel for car stock, sales processing (cash, transfer, or credit with trade-in), an accessories and service POS with thermal receipts, and a dashboard with sales reports and CSV export. Built with React 18, Vite, Tailwind CSS, and Motion. All data is saved in localStorage, so it runs without a back-end.',
     images: [
       'images/project4-1.png',
@@ -53,6 +57,7 @@ const projectDetails = {
   'proj-5': {
     title: 'Honkai Star Retail',
     category: 'Project 05 · Mobile Marketplace App',
+    github: 'https://github.com/jemimaa10/HonkaiStarRetail',
     description: 'A Honkai: Star Rail themed marketplace app for in-game items such as Light Cones, Relics, materials, and currency. Users sign in with email or Google, browse the market, add items to a cart, and check out with an in-app credit wallet that can be topped up; purchased items go to their inventory. Admins get a separate panel to add, edit, and delete products and manage stock. Built with a Flutter front-end (Provider) and a Node.js + Express.js REST API on MySQL, with JWT authentication, bcrypt password hashing, Google OAuth, and role-based access for admins and users.',
     images: [
       'images/project5-1.png',
@@ -65,6 +70,7 @@ const projectDetails = {
   'proj-6': {
     title: 'Prima Jaya Teknik',
     category: 'Project 06 · Company Website & Product Catalog',
+    github: 'https://github.com/jemimaa10/PrimaJayaTeknik',
     description: 'A freelance company website for Prima Jaya Teknik, a distributor of industrial packing and gasket products in Jakarta. It has a bilingual (Indonesian and English) product catalog with more than 130 product pages grouped into Gasket and Gland Packing, product search, an about page, and a contact page with WhatsApp, phone, and email links. The back-end is built with ASP.NET Core (.NET 10) and SQLite: contact form messages are stored and forwarded by email over SMTP, contact clicks and page views are recorded as leads, and the contact and lead endpoints are rate limited.\n\n📌 Note: I built the entire website from scratch — design, front-end, and back-end. Deployment and hosting were handled by the client.',
     images: [
       'images/project6-1.png',
@@ -77,6 +83,7 @@ const projectDetails = {
   'proj-7': {
     title: 'IPtasK',
     category: 'Project 07 · Group Study Planner & Habit Tracker',
+    github: 'https://github.com/jemimaa10/IPtasK',
     description: 'A group study planner and habit tracker where every task needs proof. The group leader assigns missions with deadlines, which can repeat daily or weekly for habits, or lets Gemini AI split the job fairly with staggered deadlines. Members upload proof of their work, and the other members review it by pressing Checked or Revision; a mission is only verified once everyone has checked it. Users get reminders before deadlines, and if someone misses a deadline or forgets to review, the IPtasK Bot automatically posts a confession in the group feed, with an AI-written roast caption. Each group also has a real-time chat and a member list. Built with Node.js, Express, Socket.IO, and SQLite (node:sqlite), with a vanilla JavaScript single-page app and the Gemini API.',
     images: [
       'images/project7-6.png',
@@ -542,6 +549,20 @@ function initPortfolio() {
     modalTitle.textContent = project.title;
     modalCategory.textContent = project.category;
     modalDesc.textContent = project.description;
+
+    const existingGhBtn = document.getElementById('modal-github');
+    if (existingGhBtn) existingGhBtn.remove();
+    if (project.github) {
+      const ghBtn = document.createElement('a');
+      ghBtn.id = 'modal-github';
+      ghBtn.href = project.github;
+      ghBtn.target = '_blank';
+      ghBtn.rel = 'noopener';
+      ghBtn.className = 'modal-github-btn';
+      ghBtn.innerHTML = '<i class="fab fa-github"></i> View on GitHub';
+      modalDesc.insertAdjacentElement('afterend', ghBtn);
+    }
+
     gallery.replaceChildren();
 
     project.images.forEach((imagePath, index) => {
