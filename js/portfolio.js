@@ -93,6 +93,19 @@ const projectDetails = {
       'images/project7-4.png',
       'images/project7-5.png'
     ]
+  },
+  'proj-8': {
+    title: 'SmartPantry',
+    category: 'Project 08 · AI-Powered Recipe & Pantry App',
+    github: 'https://github.com/jemimaa10/SmartPantry',
+    description: 'SmartPantry turns your pantry into a smart recipe engine. Point your camera at your ingredients and the AI identifies them instantly, adding them to your pantry with categories and expiry dates — or add them manually. The app then recommends recipes you can cook right now, ranked by how well they match what you already have, with a match percentage on each card. Opening a recipe shows the full details, a smart substitution finder for missing ingredients, and an interactive step-by-step cooking guide with per-step timers. Built as an Android app in Kotlin.',
+    images: [
+      'images/project8-1.png',
+      'images/project8-2.png',
+      'images/project8-3.png',
+      'images/project8-4.png',
+      'images/project8-5.png'
+    ]
   }
 };
 
