@@ -271,18 +271,18 @@ html.js body:not(.loaded) .landing-info { opacity: 0; transform: translateX(40px
   flex-shrink: 0;
 }
 .sticker-img {
-  width: clamp(160px, 18vw, 260px);
-  aspect-ratio: 1;
+  width: clamp(160px, 16vw, 240px);
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  object-position: center top;
-  border-radius: 50%;
-  border: 3px solid var(--accent);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent),
-              0 8px 32px color-mix(in srgb, var(--accent) 25%, transparent);
-  rotate: -4deg;
+  object-position: center 20%;
+  border-radius: 48% 52% 44% 56% / 42% 48% 52% 58%;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 0 var(--accent),
+              0 8px 24px color-mix(in srgb, var(--accent) 30%, transparent);
+  rotate: -5deg;
   transition: rotate 0.4s ease, box-shadow 0.4s;
 }
-.sticker-img:hover { rotate: 0deg; box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 28%, transparent), 0 12px 40px color-mix(in srgb, var(--accent) 35%, transparent); }
+.sticker-img:hover { rotate: 0deg; }
 .about-me { width: min(800px, 100%); }
 .title {
   font-size: 14px;
