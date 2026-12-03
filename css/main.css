@@ -266,7 +266,7 @@ html.js body:not(.loaded) .landing-info { opacity: 0; transform: translateX(40px
   justify-content: center;
   padding: 80px var(--gutter);
 }
-.about-me { width: min(680px, 100%); }
+.about-me { width: min(800px, 100%); }
 .title {
   font-size: 14px;
   letter-spacing: 0.3em;
