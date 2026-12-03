@@ -83,7 +83,8 @@ const projectDetails = {
       'images/project7-2.png',
       'images/project7-3.png',
       'images/project7-4.png',
-      'images/project7-5.png'
+      'images/project7-5.png',
+      'images/project7-6.png'
     ]
   }
 };
