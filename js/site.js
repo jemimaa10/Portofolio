@@ -62,21 +62,6 @@ if (window.gsap && window.ScrollTrigger) {
   // HP: address bar muncul/hilang saat scroll mengubah tinggi layar, jangan hitung ulang semua trigger
   ScrollTrigger.config({ ignoreMobileResize: true });
 
-  // My Work: scroll ke bawah = kartu project bergeser ke samping
-  const track = document.querySelector('.work-flex');
-  const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-  gsap.to(track, {
-    x: () => -distance(),
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '#work',
-      start: 'top top',
-      end: () => '+=' + distance(),
-      pin: true,
-      scrub: 0.6,
-      invalidateOnRefresh: true
-    }
-  });
 
   // Elemen muncul dari bawah saat masuk layar
   gsap.utils.toArray('[data-reveal]').forEach(el => {
