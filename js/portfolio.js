@@ -71,7 +71,7 @@ const projectDetails = {
     title: 'Prima Jaya Teknik',
     category: 'Project 06 · Company Website & Product Catalog',
     github: 'https://github.com/jemimaa10/PrimaJayaTeknik',
-    description: 'A freelance company website for Prima Jaya Teknik, a distributor of industrial packing and gasket products in Jakarta. It has a bilingual (Indonesian and English) product catalog with more than 130 product pages grouped into Gasket and Gland Packing, product search, an about page, and a contact page with WhatsApp, phone, and email links. The back-end is built with ASP.NET Core (.NET 10) and SQLite: contact form messages are stored and forwarded by email over SMTP, contact clicks and page views are recorded as leads, and the contact and lead endpoints are rate limited.\n\n📌 Note: I built the entire website from scratch — design, front-end, and back-end. Deployment and hosting were handled by the client.',
+    description: 'A freelance company website for Prima Jaya Teknik, a distributor of industrial packing and gasket products in Jakarta. It has a bilingual (Indonesian and English) product catalog with more than 130 product pages grouped into Gasket and Gland Packing, product search, an about page, and a contact page with WhatsApp, phone, and email links. The back-end is built with ASP.NET Core (.NET 10) and SQLite: contact form messages are stored and forwarded by email over SMTP, contact clicks and page views are recorded as leads, and the contact and lead endpoints are rate limited.\n\n📌 Note: I built the entire website from scratch, including the design, front-end, and back-end. Deployment and hosting were handled by the client.',
     images: [
       'images/project6-1.png',
       'images/project6-2.png',
@@ -98,7 +98,7 @@ const projectDetails = {
     title: 'SmartPantry',
     category: 'Project 08 · AI-Powered Recipe & Pantry App',
     github: 'https://github.com/jemimaa10/SmartPantry',
-    description: 'SmartPantry turns your pantry into a smart recipe engine. Point your camera at your ingredients and the AI identifies them instantly, adding them to your pantry with categories and expiry dates — or add them manually. The app then recommends recipes you can cook right now, ranked by how well they match what you already have, with a match percentage on each card. Opening a recipe shows the full details, a smart substitution finder for missing ingredients, and an interactive step-by-step cooking guide with per-step timers. Built as an Android app in Kotlin.',
+    description: 'SmartPantry turns your pantry into a smart recipe engine. Point your camera at your ingredients and the AI identifies them instantly, adding them to your pantry with categories and expiry dates, or you can add them manually. The app then recommends recipes you can cook right now, ranked by how well they match what you already have, with a match percentage on each card. Opening a recipe shows the full details, a smart substitution finder for missing ingredients, and an interactive step-by-step cooking guide with per-step timers. Built as an Android app in Kotlin.',
     images: [
       'images/project8-1.png',
       'images/project8-2.png',
@@ -584,7 +584,7 @@ function initPortfolio() {
 
       const img = document.createElement('img');
       img.src = imagePath;
-      img.alt = `${project.title} - Photo ${index + 1}`;
+      img.alt = `${project.title} photo ${index + 1}`;
       img.loading = 'lazy';
       img.onerror = () => {
         img.onerror = null;
