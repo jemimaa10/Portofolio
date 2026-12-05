@@ -8,12 +8,14 @@
   <script>
     // Pasang tema tersimpan sebelum halaman tampil, supaya tidak kedip dari dark ke light
     try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+    // Bahasa tersimpan (js/i18n.js): dipasang lebih awal supaya CSS khusus bahasa langsung kepakai
+    try { if (localStorage.getItem('lang') === 'id') document.documentElement.lang = 'id'; } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="css/main.css?v=5" />
+  <link rel="stylesheet" href="css/main.css?v=6" />
 </head>
 <body>
 
@@ -21,15 +23,23 @@
     <a href="#landing" class="nav-logo" aria-label="Back to top">JF</a>
     <a href="mailto:jeremy.felix@binus.ac.id" class="nav-email">jeremy.felix@binus.ac.id</a>
     <nav class="nav-links">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
+      <a data-i18n="nav.about" href="#about">About</a>
+      <a data-i18n="nav.work" href="#work">Work</a>
+      <a data-i18n="nav.contact" href="#contact">Contact</a>
+      <div class="nav-switches">
+      <!-- switch bahasa (js/i18n.js): knob di kanan = Indonesia -->
+      <button type="button" class="lang-toggle" role="switch" aria-checked="false" aria-label="Bahasa Indonesia" title="English / Bahasa Indonesia">
+        <span class="lang-toggle-label">EN</span>
+        <span class="lang-toggle-label">ID</span>
+        <span class="lang-toggle-knob" aria-hidden="true"></span>
+      </button>
       <!-- switch light / dark mode (js/theme.js): knob di kanan = light -->
       <button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="Light mode" title="Light / dark mode">
         <i class="fas fa-moon theme-toggle-icon" aria-hidden="true"></i>
         <i class="fas fa-sun theme-toggle-icon" aria-hidden="true"></i>
         <span class="theme-toggle-knob" aria-hidden="true"></span>
       </button>
+      </div>
     </nav>
   </header>
 
@@ -47,7 +57,7 @@
     <!-- ===== LANDING ===== -->
     <section id="landing" class="landing">
       <div class="landing-intro">
-        <h2>Hello! I'm</h2>
+        <h2 data-i18n="landing.hello">Hello! I'm</h2>
         <h1>JEREMY<br /><span>FELIX</span></h1>
         <div class="landing-socials">
           <a href="https://github.com/jemimaa10" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i> GitHub</a>
@@ -56,7 +66,7 @@
         </div>
       </div>
       <div class="landing-info">
-        <h3>A</h3>
+        <h3 data-i18n="landing.a">A</h3>
         <h2 class="landing-role">
           <span class="role-line" id="role-1">Software</span>
           <span class="role-line role-accent" id="role-2">Engineer</span>
@@ -70,8 +80,8 @@
         <img src="foto-sticker.png" alt="Jeremy Felix" class="sticker-img" />
       </div>
       <div class="about-me" data-reveal>
-        <h3 class="title">About Me</h3>
-        <p class="para">
+        <h3 data-i18n="about.title" class="title">About Me</h3>
+        <p data-i18n="about.para" class="para">
           I'm a Computer Science student focused on software engineering, full stack web, mobile development,
           and web development. Experienced building applications with React, Next.js, NestJS, Express.js, and
           Flutter, including REST APIs, real time features, and AI integration. Seeking a software engineering
@@ -82,14 +92,14 @@
 
     <!-- ===== WHAT I DO ===== -->
     <section id="whatido" class="whatido section-container">
-      <h2 class="what-title" data-reveal>W<span class="hat">HAT</span><br />I<span class="do"> DO</span></h2>
+      <h2 data-i18n="what.title" class="what-title" data-reveal>W<span class="hat">HAT</span><br />I<span class="do"> DO</span></h2>
 
       <div class="what-list">
         <article class="what-box" tabindex="0" data-reveal>
           <span class="what-num">01</span>
-          <h3>Software Engineering</h3>
-          <h4>Clean, maintainable systems</h4>
-          <p>Designing and building reliable applications with clear architecture, typed code, automated tests, and version control from day one.</p>
+          <h3 data-i18n="what1.title">Software Engineering</h3>
+          <h4 data-i18n="what1.sub">Clean, maintainable systems</h4>
+          <p data-i18n="what1.desc">Designing and building reliable applications with clear architecture, typed code, automated tests, and version control from day one.</p>
           <div class="what-tags">
             <span>TypeScript</span><span>NestJS</span><span>Jest</span><span>Git</span><span>Docker</span><span>Swagger</span>
           </div>
@@ -97,26 +107,26 @@
         <article class="what-box" tabindex="0" data-reveal>
           <span class="what-num">02</span>
           <h3>Full Stack Web</h3>
-          <h4>End to end web applications</h4>
-          <p>REST APIs, authentication, databases, real time features, and AI integration, wired into a responsive front-end.</p>
+          <h4 data-i18n="what2.sub">End to end web applications</h4>
+          <p data-i18n="what2.desc">REST APIs, authentication, databases, real time features, and AI integration, wired into a responsive front-end.</p>
           <div class="what-tags">
             <span>Next.js</span><span>Express.js</span><span>PostgreSQL</span><span>Prisma</span><span>Socket.IO</span><span>JWT</span><span>Gemini API</span>
           </div>
         </article>
         <article class="what-box" tabindex="0" data-reveal>
           <span class="what-num">03</span>
-          <h3>Mobile Development</h3>
-          <h4>Cross platform apps</h4>
-          <p>Android and iOS apps from a single Flutter codebase, connected to Firebase and REST backends.</p>
+          <h3 data-i18n="what3.title">Mobile Development</h3>
+          <h4 data-i18n="what3.sub">Cross platform apps</h4>
+          <p data-i18n="what3.desc">Android and iOS apps from a single Flutter codebase, connected to Firebase and REST backends.</p>
           <div class="what-tags">
             <span>Flutter</span><span>Dart</span><span>Firebase</span><span>REST API</span>
           </div>
         </article>
         <article class="what-box" tabindex="0" data-reveal>
           <span class="what-num">04</span>
-          <h3>Web Development</h3>
-          <h4>Fast, responsive interfaces</h4>
-          <p>Modern, accessible websites and dashboards, from Figma design to production ready front-end and server code.</p>
+          <h3 data-i18n="what4.title">Web Development</h3>
+          <h4 data-i18n="what4.sub">Fast, responsive interfaces</h4>
+          <p data-i18n="what4.desc">Modern, accessible websites and dashboards, from Figma design to production ready front-end and server code.</p>
           <div class="what-tags">
             <span>React</span><span>Tailwind CSS</span><span>JavaScript</span><span>Laravel</span><span>PHP</span><span>Figma</span>
           </div>
@@ -126,55 +136,55 @@
 
     <!-- ===== CAREER & EXPERIENCE ===== -->
     <section id="career" class="career section-container">
-      <h2 data-reveal>My career <span>&amp;</span><br />experience</h2>
+      <h2 data-i18n="career.title" data-reveal>My career <span>&amp;</span><br />experience</h2>
       <div class="career-info">
         <div class="career-timeline"><div class="career-dot"></div></div>
 
         <div class="career-box" data-reveal>
           <div class="career-role">
-            <h4>Computer Science Undergraduate</h4>
+            <h4 data-i18n="career1.role">Computer Science Undergraduate</h4>
             <h5>Bina Nusantara University</h5>
           </div>
           <h3>2024</h3>
-          <p>Focused on software engineering, backend systems, web and mobile development, and software architecture. Expected graduation 2028.</p>
+          <p data-i18n="career1.desc">Focused on software engineering, backend systems, web and mobile development, and software architecture. Expected graduation 2028.</p>
         </div>
 
         <div class="career-box" data-reveal>
           <div class="career-role">
             <h4>Freelance Web Developer</h4>
-            <h5>1 client website · Prima Jaya Teknik</h5>
+            <h5 data-i18n="career2.place">1 client website · Prima Jaya Teknik</h5>
           </div>
           <h3>2025</h3>
-          <p>Designed and built a bilingual company website and product catalog for an industrial gasket distributor, with product search, a contact form, and an ASP.NET Core backend.</p>
+          <p data-i18n="career2.desc">Designed and built a bilingual company website and product catalog for an industrial gasket distributor, with product search, a contact form, and an ASP.NET Core backend.</p>
         </div>
 
         <div class="career-box" data-reveal>
           <div class="career-role">
-            <h4>Ecommerce Store Operator</h4>
-            <h5>Online store · 2025 to Present</h5>
+            <h4 data-i18n="career3.role">Ecommerce Store Operator</h4>
+            <h5 data-i18n="career3.place">Online store · 2025 to Present</h5>
           </div>
           <h3>2025</h3>
-          <p>Running day to day operations of an online store: managing product listings and pricing, processing orders, tracking stock, and handling customer inquiries and after-sales support.</p>
+          <p data-i18n="career3.desc">Running day to day operations of an online store: managing product listings and pricing, processing orders, tracking stock, and handling customer inquiries and after-sales support.</p>
         </div>
 
         <div class="career-box" data-reveal>
           <div class="career-role">
-            <h4>Campus Project Team Member</h4>
+            <h4 data-i18n="career4.role">Campus Project Team Member</h4>
             <h5>LetsMeet, PlayHub, MediaVault</h5>
           </div>
-          <h3>NOW</h3>
-          <p>Built an AI powered event sponsorship platform (LetsMeet), a multiplayer game platform (PlayHub), a cross platform media monitoring app (MediaVault), and a group study planner (IPtasK) in a team.</p>
+          <h3 data-i18n="career4.year">NOW</h3>
+          <p data-i18n="career4.desc">Built an AI powered event sponsorship platform (LetsMeet), a multiplayer game platform (PlayHub), a cross platform media monitoring app (MediaVault), and a group study planner (IPtasK) in a team.</p>
         </div>
       </div>
     </section>
 
     <!-- ===== MY WORK ===== -->
     <section id="work" class="work section-container">
-      <h2 data-reveal>My <span>Work</span></h2>
+      <h2 data-i18n="work.title" data-reveal>My <span>Work</span></h2>
 
       <!-- Deployed -->
       <div class="work-group" data-reveal>
-        <h3 class="work-group-title">Deployed <span class="live-dot"></span></h3>
+        <h3 data-i18n="work.deployed" class="work-group-title">Deployed <span class="live-dot"></span></h3>
         <div class="work-grid">
 
           <article class="work-box">
@@ -183,13 +193,13 @@
                 <h3>01</h3>
                 <div>
                   <h4>Prima Jaya Teknik <span class="live-badge">LIVE</span></h4>
-                  <p>Company Website &amp; Product Catalog</p>
+                  <p data-i18n="proj6.cat">Company Website &amp; Product Catalog</p>
                 </div>
               </div>
-              <h5>Tools and features</h5>
-              <p>A bilingual product catalog with search and a contact page for an industrial gasket distributor. Click the preview to open the project gallery.</p>
+              <h5 data-i18n="work.tools">Tools and features</h5>
+              <p data-i18n="proj6.desc">A bilingual product catalog with search and a contact page for an industrial gasket distributor. Click the preview to open the project gallery.</p>
               <div class="work-links">
-                <a href="https://www.primajayateknik.com/" target="_blank" rel="noopener" class="visit-btn">Visit Site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <a href="https://www.primajayateknik.com/" target="_blank" rel="noopener" data-i18n="work.visit" class="visit-btn">Visit Site <i class="fas fa-arrow-up-right-from-square"></i></a>
                 <a href="https://github.com/jemimaa10/PrimaJayaTeknik" target="_blank" rel="noopener" class="visit-btn visit-btn--gh"><i class="fab fa-github"></i> GitHub</a>
               </div>
             </div>
@@ -205,13 +215,13 @@
                 <h3>02</h3>
                 <div>
                   <h4>IPtasK <span class="live-badge">LIVE</span></h4>
-                  <p>Group Study Planner &amp; Habit Tracker</p>
+                  <p data-i18n="proj7.cat">Group Study Planner &amp; Habit Tracker</p>
                 </div>
               </div>
-              <h5>Tools and features</h5>
-              <p>Splitting group tasks with AI and verifying each member's proof of work through peer review. Click the preview to open the project gallery.</p>
+              <h5 data-i18n="work.tools">Tools and features</h5>
+              <p data-i18n="proj7.desc">Splitting group tasks with AI and verifying each member's proof of work through peer review. Click the preview to open the project gallery.</p>
               <div class="work-links">
-                <a href="https://iptask.vercel.app/" target="_blank" rel="noopener" class="visit-btn">Visit Site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                <a href="https://iptask.vercel.app/" target="_blank" rel="noopener" data-i18n="work.visit" class="visit-btn">Visit Site <i class="fas fa-arrow-up-right-from-square"></i></a>
                 <a href="https://github.com/jemimaa10/IPtasK" target="_blank" rel="noopener" class="visit-btn visit-btn--gh"><i class="fab fa-github"></i> GitHub</a>
               </div>
             </div>
@@ -226,7 +236,7 @@
 
       <!-- In Development -->
       <div class="work-group" data-reveal>
-        <h3 class="work-group-title">In Development</h3>
+        <h3 data-i18n="work.indev" class="work-group-title">In Development</h3>
         <div class="work-grid">
 
           <article class="work-box">
@@ -235,11 +245,11 @@
                 <h3>03</h3>
                 <div>
                   <h4>Game Session Manager</h4>
-                  <p>Web Application</p>
+                  <p data-i18n="proj1.cat">Web Application</p>
                 </div>
               </div>
-              <h5>Tools and features</h5>
-              <p>Managing game sessions in one place. Click the preview to open the project gallery.</p>
+              <h5 data-i18n="work.tools">Tools and features</h5>
+              <p data-i18n="proj1.desc">Managing game sessions in one place. Click the preview to open the project gallery.</p>
               <a href="https://github.com/Jessssswill/PlayHub-SoftwareArchitecture" target="_blank" rel="noopener" class="visit-btn visit-btn--gh"><i class="fab fa-github"></i> GitHub</a>
             </div>
             <button type="button" class="work-image" data-project="proj-1" aria-label="Open Game Session Manager gallery">
@@ -254,11 +264,11 @@
                 <h3>04</h3>
                 <div>
                   <h4>LetsMeet</h4>
-                  <p>AI-Powered Event Sponsorship Platform</p>
+                  <p data-i18n="proj2.cat">AI-Powered Event Sponsorship Platform</p>
                 </div>
               </div>
-              <h5>Tools and features</h5>
-              <p>Matching events with sponsors using AI. Click the preview to open the project gallery.</p>
+              <h5 data-i18n="work.tools">Tools and features</h5>
+              <p data-i18n="proj2.desc">Matching events with sponsors using AI. Click the preview to open the project gallery.</p>
               <a href="https://github.com/jeremzhg/LetsMeet" target="_blank" rel="noopener" class="visit-btn visit-btn--gh"><i class="fab fa-github"></i> GitHub</a>
             </div>
             <button type="button" class="work-image" data-project="proj-2" aria-label="Open LetsMeet gallery">
@@ -273,11 +283,11 @@
                 <h3>05</h3>
                 <div>
                   <h4>mediaVault</h4>
-                  <p>Cross Platform Media Monitoring App</p>
+                  <p data-i18n="proj3.cat">Cross Platform Media Monitoring App</p>
                 </div>
               </div>
-              <h5>Tools and features</h5>
-              <p>Monitoring media across multiple platforms in one app. Click the preview to open the project gallery.</p>
+              <h5 data-i18n="work.tools">Tools and features</h5>
+              <p data-i18n="proj3.desc">Monitoring media across multiple platforms in one app. Click the preview to open the project gallery.</p>
               <a href="https://github.com/Agerbav/mediaVault" target="_blank" rel="noopener" class="visit-btn visit-btn--gh"><i class="fab fa-github"></i> GitHub</a>
             </div>
             <button type="button" class="work-image" data-project="proj-3" aria-label="Open mediaVault gallery">
@@ -292,11 +302,11 @@
                 <h3>06</h3>
                 <div>
                   <h4>AUTO18</h4>
-                  <p>Used Car Showroom Web App</p>
+                  <p data-i18n="proj4.cat">Used Car Showroom Web App</p>
                 </div>
               </div>
-              <h5>Tools and features</h5>
-              <p>Buying, selling, and trading in used cars, plus a showroom panel with POS and sales reports. Click the preview to open the project gallery.</p>
+              <h5 data-i18n="work.tools">Tools and features</h5>
+              <p data-i18n="proj4.desc">Buying, selling, and trading in used cars, plus a showroom panel with POS and sales reports. Click the preview to open the project gallery.</p>
               <a href="https://github.com/jemimaa10/Jual-beli-mobil" target="_blank" rel="noopener" class="visit-btn visit-btn--gh"><i class="fab fa-github"></i> GitHub</a>
             </div>
             <button type="button" class="work-image" data-project="proj-4" aria-label="Open AUTO18 gallery">
@@ -311,11 +321,11 @@
                 <h3>07</h3>
                 <div>
                   <h4>Honkai Star Retail</h4>
-                  <p>Mobile Marketplace App</p>
+                  <p data-i18n="proj5.cat">Mobile Marketplace App</p>
                 </div>
               </div>
-              <h5>Tools and features</h5>
-              <p>Buying in game items with a cart, credit wallet, and inventory, plus an admin panel for products. Click the preview to open the project gallery.</p>
+              <h5 data-i18n="work.tools">Tools and features</h5>
+              <p data-i18n="proj5.desc">Buying in game items with a cart, credit wallet, and inventory, plus an admin panel for products. Click the preview to open the project gallery.</p>
               <a href="https://github.com/jemimaa10/HonkaiStarRetail" target="_blank" rel="noopener" class="visit-btn visit-btn--gh"><i class="fab fa-github"></i> GitHub</a>
             </div>
             <button type="button" class="work-image" data-project="proj-5" aria-label="Open Honkai Star Retail gallery">
@@ -330,11 +340,11 @@
                 <h3>08</h3>
                 <div>
                   <h4>SmartPantry</h4>
-                  <p>AI-Powered Recipe &amp; Pantry App</p>
+                  <p data-i18n="proj8.cat">AI-Powered Recipe &amp; Pantry App</p>
                 </div>
               </div>
-              <h5>Tools and features</h5>
-              <p>Scan ingredients with your camera, let AI identify them, then get recipe recommendations ranked by how much you can already cook. Includes a step by step guide with per step timers. Click the preview to open the project gallery.</p>
+              <h5 data-i18n="work.tools">Tools and features</h5>
+              <p data-i18n="proj8.desc">Scan ingredients with your camera, let AI identify them, then get recipe recommendations ranked by how much you can already cook. Includes a step by step guide with per step timers. Click the preview to open the project gallery.</p>
               <a href="https://github.com/jemimaa10/SmartPantry" target="_blank" rel="noopener" class="visit-btn visit-btn--gh"><i class="fab fa-github"></i> GitHub</a>
             </div>
             <button type="button" class="work-image" data-project="proj-8" aria-label="Open SmartPantry gallery">
@@ -344,9 +354,9 @@
           </article>
 
           <article class="work-box work-cta">
-            <h3>Want to see more?</h3>
-            <p>Explore all of my repositories on GitHub.</p>
-            <a href="https://github.com/jemimaa10" target="_blank" rel="noopener" class="pill-btn">See All Works <i class="fas fa-arrow-right"></i></a>
+            <h3 data-i18n="work.more">Want to see more?</h3>
+            <p data-i18n="work.moreDesc">Explore all of my repositories on GitHub.</p>
+            <a href="https://github.com/jemimaa10" target="_blank" rel="noopener" data-i18n="work.seeAll" class="pill-btn">See All Works <i class="fas fa-arrow-right"></i></a>
           </article>
 
         </div>
@@ -399,26 +409,26 @@
 
     <!-- ===== CONTACT ===== -->
     <section id="contact" class="contact section-container">
-      <h3 data-reveal>Contact</h3>
+      <h3 data-i18n="contact.title" data-reveal>Contact</h3>
       <div class="contact-flex">
         <div class="contact-box" data-reveal>
           <h4>Email</h4>
           <p><a href="mailto:jeremy.felix@binus.ac.id">jeremy.felix@binus.ac.id</a></p>
-          <h4>Education</h4>
-          <p>Computer Science Undergraduate<br />Bina Nusantara University (2024 to 2028)</p>
-          <h4>Location</h4>
+          <h4 data-i18n="contact.education">Education</h4>
+          <p data-i18n="contact.educationDesc">Computer Science Undergraduate<br />Bina Nusantara University (2024 to 2028)</p>
+          <h4 data-i18n="contact.location">Location</h4>
           <p>Jakarta / Tangerang, Indonesia</p>
         </div>
         <div class="contact-box" data-reveal>
-          <h4>Social</h4>
+          <h4 data-i18n="contact.social">Social</h4>
           <a href="https://github.com/jemimaa10" target="_blank" rel="noopener" class="contact-social">Github <i class="fas fa-arrow-right"></i></a>
           <a href="https://www.linkedin.com/in/jeremy-felix-5b7447326/" target="_blank" rel="noopener" class="contact-social">Linkedin <i class="fas fa-arrow-right"></i></a>
           <a href="assets/Jeremy_Felix_Resume.pdf" download="Jeremy_Felix_Resume.pdf" class="contact-social">Resume <i class="fas fa-arrow-down"></i></a>
         </div>
         <div class="contact-box" data-reveal>
-          <h2>Designed and Developed <br />by <span>Jeremy Felix</span></h2>
+          <h2 data-i18n="contact.credit">Designed and Developed <br />by <span>Jeremy Felix</span></h2>
           <h5><i class="far fa-copyright"></i> <span id="year">2026</span></h5>
-          <a href="mailto:jeremy.felix@binus.ac.id" class="pill-btn">Hire Me <i class="fas fa-arrow-right"></i></a>
+          <a href="mailto:jeremy.felix@binus.ac.id" data-i18n="contact.hire" class="pill-btn">Hire Me <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
     </section>
@@ -432,14 +442,15 @@
       <p id="modal-category" class="modal-category"></p>
       <h2 id="modal-title" class="modal-title"></h2>
       <p id="modal-desc" class="modal-desc"></p>
-      <h3 class="modal-sub">Project Gallery</h3>
+      <h3 data-i18n="modal.gallery" class="modal-sub">Project Gallery</h3>
       <div id="modal-gallery" class="modal-gallery"></div>
     </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="js/portfolio.js?v=19"></script>
+  <script src="js/portfolio.js?v=20"></script>
+  <script src="js/i18n.js?v=1"></script>
   <script src="js/theme.js?v=3"></script>
   <script src="js/site.js?v=3"></script>
 </body>
