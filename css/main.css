@@ -90,7 +90,22 @@ section { position: relative; }
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(10px);
 }
-.nav-logo { font-weight: 800; font-size: 22px; letter-spacing: 0.05em; }
+.nav-logo { display: flex; align-items: center; font-weight: 800; font-size: 22px; letter-spacing: 0.05em; }
+/* Logo navbar: stiker foto versi mini, gayanya sama dengan .sticker-img di About */
+.nav-sticker {
+  display: block;
+  width: 36px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 48% 52% 44% 56% / 42% 48% 52% 58%;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 0 var(--accent),
+              0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
+  rotate: -5deg;
+  transition: rotate 0.4s ease;
+}
+.nav-logo:hover .nav-sticker { rotate: 0deg; }
 .nav-email { font-size: 14px; color: var(--muted); transition: color 0.2s; }
 .nav-email:hover { color: var(--accent); }
 .nav-links { display: flex; align-items: center; gap: 36px; }
@@ -810,6 +825,7 @@ html:not(.light) .tech-grid li.invert-dark img { filter: invert(1); }
 
 @media (max-width: 420px) {
   .nav { gap: 12px; }
+  .nav-sticker { width: 30px; }
   .nav-links { gap: 12px; }
   .nav-links a { font-size: 11px; letter-spacing: 0.06em; }
   /* dua switch berdampingan: dikecilkan supaya navbar muat di HP */
