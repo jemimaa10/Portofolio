@@ -263,6 +263,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items: start;
   gap: 2.5em;
 }
+/* kiri mulai dari atas, panel foto kanan tetap di tengah */
+#about .detail { align-self: center; }
 
 .sheet-left { min-width: 0; }
 
@@ -377,14 +379,96 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .snapshot-caption::after { content: ' \2197'; font-size: 0.75em; color: var(--ink-soft); }
 
 /* ---- Halaman experience.html ---- */
-.exp-list { margin: 0.8em 0 0; padding: 0; list-style: none; }
-.exp-item {
-  padding: 0.9em 0;
-  border-bottom: 1.5px dashed rgba(60, 45, 35, 0.35);
+/* organisasi: garis tinta dengan titik, kartu kertas di sebelahnya */
+.timeline {
+  position: relative;
+  margin: 1em 0 0;
+  padding: 0 0 0 2.4em;
+  list-style: none;
 }
-.exp-item:last-child { border-bottom: 0; }
-.exp-title { margin: 0; font-weight: 400; font-size: 1.35em; color: var(--red); }
-.exp-meta { margin: 0.1em 0 0; color: var(--ink-soft); }
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.4em;
+  bottom: 0.4em;
+  left: 0.6em;
+  border-left: 2px solid var(--ink-soft);
+}
+.timeline-item { position: relative; margin-bottom: 1.4em; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 1.3em;
+  left: -2.25em;
+  width: 0.75em;
+  height: 0.75em;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 0.25em var(--paper-light);
+}
+.timeline-card {
+  max-width: 38em;
+  padding: 1em 1.3em 1.1em;
+  background: #e9dfcb;
+  box-shadow: 0 0.35em 0.9em rgba(40, 25, 15, 0.3);
+  transform: rotate(-0.4deg);
+}
+.timeline-date {
+  display: inline-block;
+  padding: 0 0.7em;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 999px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+  color: var(--ink-soft);
+}
+.timeline-title { margin: 0.35em 0 0; font-weight: 400; font-size: 1.55em; line-height: 1.15; }
+.timeline-role { margin: 0.1em 0 0; color: var(--ink-soft); font-size: 1.1em; }
+.timeline-desc { margin: 0.6em 0 0; font-size: 1.15em; line-height: 1.45; }
+
+/* sertifikat: kartu sederhana, gambar di atas */
+.certs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13em, 1fr));
+  gap: 1.4em;
+  margin-top: 1em;
+}
+.cert {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  background: #e9dfcb;
+  box-shadow: 0 0.35em 0.9em rgba(40, 25, 15, 0.3);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cert:hover,
+.cert:focus-visible { transform: translateY(-4px); box-shadow: 0 0.7em 1.3em rgba(40, 25, 15, 0.4); }
+.cert img {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1.5px solid rgba(60, 45, 35, 0.35);
+  filter: sepia(0.2) saturate(0.85) contrast(0.95);
+}
+.cert-body { display: flex; flex-direction: column; padding: 0.6em 0.4em 0.7em 0.9em; }
+.cert-name { font-size: 1.15em; line-height: 1.2; }
+.cert-meta { color: var(--ink-soft); font-size: 0.95em; }
+.cert-go {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.8em;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font-size: 1.05em;
+}
+
 .exp-empty { margin: 0.6em 0 0; color: var(--ink-soft); font-size: 1.15em; }
 .tab-back i { margin-right: 0.3em; font-size: 0.85em; }
 

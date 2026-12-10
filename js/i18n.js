@@ -24,6 +24,8 @@ const ID_TEXT = {
   'exp.others': 'Lainnya',
   'exp.certificates': 'Sertifikat',
   'exp.empty': 'Segera diisi.',
+  'org.csc.date': '2024 – Sekarang',
+  'org.csc.desc': 'Mengikuti sesi belajar komunitas tentang keamanan jaringan, keamanan web, ethical hacking, dan dasar-dasar keamanan sistem.',
 
   'projects.title': 'Project',
   'projects.deployed': 'Sudah Rilis',
