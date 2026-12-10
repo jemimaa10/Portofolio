@@ -1,9 +1,9 @@
 /* ===== Tema buku catatan ala layar inventory game ===== */
 :root {
-  --paper: #d2c6be;
-  --paper-light: #ddd2ca;
+  --paper: #cfc1b2;
+  --paper-light: #d9ccbd;
   --paper-edge: #9c8e84;
-  --tab: #e8e0d6;
+  --tab: #ddd1c1;
   --ink: #2b2420;
   --ink-soft: #5e534c;
   --red: #8a2a21;
@@ -11,6 +11,12 @@
   --hand: 'Patrick Hand', 'Comic Sans MS', cursive;
   /* tekstur kertas: noise halus */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.33 0 0 0 0 0.26 0 0 0 0 0.21 0 0 0 0.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* kerutan kertas lecek (noise + cahaya miring) */
+  --crumple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='640'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.008' numOctaves='5' seed='14'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='7' diffuseConstant='1.1'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  /* bekas lipatan: garis gelap tipis + bayangan lembut */
+  --folds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 640' preserveAspectRatio='none'%3E%3Cfilter id='s'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 262 C 260 250, 620 278, 1000 248' stroke='%235a4232' stroke-width='14' opacity='.12' filter='url(%23s)'/%3E%3Cpath d='M0 262 C 260 250, 620 278, 1000 248' stroke='%234a3428' stroke-width='1.2' opacity='.35'/%3E%3Cpath d='M610 640 C 700 520, 820 450, 1000 395' stroke='%235a4232' stroke-width='12' opacity='.1' filter='url(%23s)'/%3E%3Cpath d='M610 640 C 700 520, 820 450, 1000 395' stroke='%234a3428' stroke-width='1' opacity='.28'/%3E%3Cpath d='M120 0 C 160 120, 150 200, 230 300' stroke='%234a3428' stroke-width='.8' opacity='.18'/%3E%3C/g%3E%3C/svg%3E");
+  /* noda bekas gelas kopi */
+  --stain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='2' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='9'/%3E%3C/filter%3E%3Cg filter='url(%23r)'%3E%3Ccircle cx='100' cy='100' r='72' fill='%23845a33' opacity='.07'/%3E%3Ccircle cx='100' cy='100' r='74' fill='none' stroke='%237a4f2a' stroke-width='5' opacity='.28'/%3E%3Ccircle cx='102' cy='97' r='70' fill='none' stroke='%237a4f2a' stroke-width='1.5' opacity='.3'/%3E%3Cpath d='M40 150 C 60 185, 140 190, 175 140' fill='none' stroke='%237a4f2a' stroke-width='3' opacity='.18'/%3E%3C/g%3E%3C/svg%3E");
   /* noise besar untuk noda / kotor di kertas */
   --blotch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='500'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 -0.9 0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
 }
@@ -74,7 +80,47 @@ button { font: inherit; color: inherit; cursor: pointer; }
   z-index: 2;
   pointer-events: none;
   border-radius: inherit;
-  box-shadow: inset 0 0 3em rgba(80, 55, 40, 0.35), inset 0 0 0.35em rgba(70, 50, 35, 0.45);
+  background:
+    radial-gradient(circle at 0 100%, rgba(110, 72, 38, 0.28), transparent 22%),
+    radial-gradient(circle at 100% 0, rgba(110, 72, 38, 0.22), transparent 18%),
+    radial-gradient(ellipse at 93% 90%, rgba(70, 45, 28, 0.2), transparent 14%),
+    radial-gradient(ellipse at 6% 12%, rgba(70, 45, 28, 0.12), transparent 16%);
+  box-shadow:
+    inset 0 0 4em rgba(105, 70, 38, 0.45),
+    inset 0 0 1.2em rgba(90, 58, 32, 0.4),
+    inset 0 0 0.3em rgba(60, 40, 25, 0.6);
+}
+
+/* kertas lecek: kerutan, lipatan, noda kopi (di atas isi, tidak bisa diklik) */
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    var(--stain) 86% 8% / 9em 9em no-repeat,
+    var(--stain) 4% 96% / 5em 5em no-repeat,
+    var(--folds) center / 100% 100% no-repeat,
+    var(--crumple) center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+}
+
+/* sudut kanan bawah terlipat karena sering dibuka */
+.book::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 2.4em;
+  height: 2.4em;
+  pointer-events: none;
+  background: linear-gradient(315deg, #150e0b 48%, transparent 48%), linear-gradient(315deg, transparent 50%, #bfb09f 50%, #d8cbbb 68%, #c4b4a2 100%);
+  border-top-left-radius: 0.3em;
+  filter: drop-shadow(-0.15em -0.15em 0.2em rgba(50, 30, 20, 0.35));
 }
 
 .scroller {
@@ -107,7 +153,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 0.45em 1em 0.75em;
   border: 0;
   white-space: nowrap;
-  background: var(--tab) var(--grain);
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(110, 75, 45, 0.22), transparent 45%),
+    radial-gradient(ellipse at 90% 85%, rgba(90, 60, 35, 0.2), transparent 40%),
+    var(--grain),
+    var(--tab);
   /* tepi atas kertas sedikit sobek */
   clip-path: polygon(0 6%, 3% 2%, 25% 4%, 48% 0, 70% 3%, 94% 1%, 100% 6%, 100% 100%, 0 100%);
   box-shadow: inset 0 -0.7em 0.7em -0.5em rgba(60, 40, 30, 0.4), inset 0 0.3em 0.5em -0.3em rgba(90, 70, 55, 0.35);
@@ -122,10 +172,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .tab:hover { top: 0.2em; }
 
+/* tab tidak lurus sempurna, seperti sudah sering ditarik */
+.tabs .tab:nth-child(1) { transform: rotate(-0.8deg); }
+.tabs .tab:nth-child(2) { transform: rotate(0.7deg); }
+.tabs .tab-lang { transform: rotate(-0.5deg); }
+
 .tab.is-active {
   z-index: 2;
   top: 0.1em;
-  background-color: var(--paper-light);
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(110, 75, 45, 0.2), transparent 45%),
+    var(--grain),
+    var(--paper-light);
   box-shadow: inset 0 0.3em 0.5em -0.3em rgba(90, 70, 55, 0.35);
 }
 
@@ -247,12 +305,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: relative;
   margin: 0;
   padding: 0.45em 0.45em 1.2em;
-  background: #f2ece2;
+  background: #e9dfcb;
   box-shadow: 0 0.5em 1.1em rgba(40, 25, 15, 0.45);
   transform: rotate(-3deg);
 }
 
 .polaroid img { width: 8.5em; aspect-ratio: 3 / 4; object-fit: cover; }
+
+/* foto sedikit pudar & menguning */
+.polaroid img,
+.project-art img,
+.modal-gallery img { filter: sepia(0.2) saturate(0.85) contrast(0.95); }
 
 .tape {
   position: absolute;
@@ -261,7 +324,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 3.6em;
   height: 1.1em;
   transform: translateX(-50%) rotate(4deg);
-  background: rgba(230, 220, 190, 0.8);
+  background: rgba(214, 196, 150, 0.75);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
@@ -349,7 +412,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border: 0.3em solid #f2ece2;
+  border: 0.3em solid #e9dfcb;
   border-bottom-width: 0.85em;
   box-shadow: 0 0.5em 1em rgba(40, 25, 15, 0.4);
 }
@@ -430,8 +493,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 1.3em 2em 1.8em;
   border-radius: 0.6em;
   background-color: var(--paper);
-  background-image: var(--grain), var(--blotch);
-  background-size: auto, cover;
+  background-image: var(--grain), var(--blotch), var(--crumple);
+  background-size: auto, cover, cover;
+  background-blend-mode: normal, normal, multiply;
   box-shadow: 0 0 0 1px #8a7c72, 0 1.8em 4em rgba(0, 0, 0, 0.75), inset 0 0 3em rgba(80, 55, 40, 0.3);
   animation: drop 0.25s ease;
 }
@@ -470,7 +534,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .modal-gallery img {
   width: 100%;
-  border: 0.3em solid #f2ece2;
+  border: 0.3em solid #e9dfcb;
   box-shadow: 0 0.4em 0.9em rgba(40, 25, 15, 0.35);
 }
 
