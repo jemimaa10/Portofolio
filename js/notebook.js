@@ -26,6 +26,20 @@ function localized(project) {
   };
 }
 
+// ---- Sapaan mesin ketik: huruf muncul satu per satu ----
+(function () {
+  const el = document.querySelector('.typer-text');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const text = el.dataset.text;
+  let i = 0;
+  el.textContent = '';
+  function type() {
+    el.textContent = text.slice(0, ++i);
+    if (i < text.length) setTimeout(type, 110 + Math.random() * 90);
+  }
+  setTimeout(type, 500);
+})();
+
 // ---- Tab di atas buku: scroll isi halaman ke section ----
 (function () {
   const scroller = document.getElementById('scroller');
@@ -39,6 +53,10 @@ function localized(project) {
       else tab.removeAttribute('aria-current');
     });
   }
+
+  // datang dari link seperti experience.html#others: langsung ke bagian itu
+  const target = location.hash && document.querySelector(location.hash);
+  if (target && scroller.contains(target)) scroller.scrollTop = target.offsetTop;
 
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', event => {
@@ -68,6 +86,7 @@ function localized(project) {
     deployed: document.getElementById('list-deployed'),
     indev: document.getElementById('list-indev')
   };
+  if (!lists.deployed) return; // halaman tanpa daftar project (experience.html)
   const titles = {
     deployed: document.getElementById('title-deployed'),
     indev: document.getElementById('title-indev')
@@ -207,6 +226,7 @@ function closeGallery() {
 
 (function () {
   const modal = document.getElementById('project-modal');
+  if (!modal) return;
   document.getElementById('modal-close').addEventListener('click', closeGallery);
   modal.addEventListener('click', event => {
     if (event.target === modal) closeGallery();

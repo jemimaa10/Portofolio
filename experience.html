@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience | Jeremy Felix</title>
+  <meta name="description" content="Organizations, certificates, and other experiences of Jeremy Felix." />
+  <script>
+    // Bahasa tersimpan (js/i18n.js): dipasang lebih awal supaya tidak kedip
+    try { if (localStorage.getItem('lang') === 'id') document.documentElement.lang = 'id'; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/notebook.css?v=13" />
+</head>
+<body>
+
+  <div class="book">
+
+    <!-- tab: kembali ke halaman utama + lompat ke bagian di halaman ini (js/notebook.js) -->
+    <nav class="tabs" aria-label="Sections">
+      <a href="index.html#about" class="tab tab-back"><i class="fas fa-arrow-left" aria-hidden="true"></i><span data-i18n="nav.back">Back</span></a>
+      <a href="#organization" class="tab is-active" data-i18n="nav.organization">Organization</a>
+      <a href="#others" class="tab" data-i18n="nav.others">Others</a>
+      <!-- switch bahasa (js/i18n.js) -->
+      <button type="button" class="tab tab-lang lang-toggle" role="switch" aria-checked="false" aria-label="Bahasa Indonesia" title="English / Bahasa Indonesia">
+        <span class="lang-en">EN</span> / <span class="lang-id">ID</span>
+      </button>
+    </nav>
+
+    <div class="spiral" aria-hidden="true"></div>
+    <div class="band" aria-hidden="true"></div>
+    <div class="pencil" aria-hidden="true"></div>
+
+    <div class="page">
+      <main class="scroller" id="scroller">
+
+        <!-- ===== ORGANIZATION ===== -->
+        <section id="organization" class="sheet">
+          <h1 class="sheet-title"><span data-i18n="exp.organization">Organization</span></h1>
+          <!-- isi nanti: salin pola <li class="exp-item"> di bagian Others -->
+          <p class="exp-empty" data-i18n="exp.empty">Coming soon.</p>
+        </section>
+
+        <!-- ===== OTHERS ===== -->
+        <section id="others" class="sheet">
+          <h1 class="sheet-title"><span data-i18n="exp.others">Others</span></h1>
+
+          <h2 class="group-title" data-i18n="exp.certificates">Certificates</h2>
+          <ul class="exp-list">
+            <li class="exp-item">
+              <h3 class="exp-title">Introduction to Software Testing - Level 1</h3>
+              <p class="exp-meta">TestGrid University · Oct 2026 · ID TGK7PJWIAAC6</p>
+            </li>
+          </ul>
+        </section>
+
+        <p data-i18n="footer" class="footer">Made by Jeremy Felix.</p>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/notebook.js?v=7"></script>
+  <script src="js/i18n.js?v=7"></script>
+</body>
+</html>

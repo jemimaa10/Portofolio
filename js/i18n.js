@@ -14,6 +14,16 @@ const ID_TEXT = {
   'about.interest': 'Minat',
   'about.sub': 'Mahasiswa Ilmu Komputer di BINUS, membangun aplikasi web dan mobile.',
   'about.links': 'Tautan:',
+  'about.organization': 'Organisasi',
+  'about.others': 'Lainnya',
+
+  'nav.back': 'Kembali',
+  'nav.organization': 'Organisasi',
+  'nav.others': 'Lainnya',
+  'exp.organization': 'Organisasi',
+  'exp.others': 'Lainnya',
+  'exp.certificates': 'Sertifikat',
+  'exp.empty': 'Segera diisi.',
 
   'projects.title': 'Project',
   'projects.deployed': 'Sudah Rilis',

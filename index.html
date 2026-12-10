@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="css/notebook.css?v=11" />
+  <link rel="stylesheet" href="css/notebook.css?v=13" />
 </head>
 <body>
 
@@ -39,6 +39,8 @@
         <!-- ===== ABOUT ===== -->
         <section id="about" class="sheet">
           <div class="sheet-left">
+            <!-- sapaan mesin ketik, diketik huruf per huruf oleh js/notebook.js -->
+            <p class="typer" aria-label="hi there"><span class="typer-prompt" aria-hidden="true">&gt;</span><span class="typer-text" aria-hidden="true" data-text="hi there">hi there</span><span class="typer-cursor" aria-hidden="true"></span></p>
             <h1 class="sheet-title"><span data-i18n="about.title">About Me</span></h1>
             <h2 class="about-label" data-i18n="about.role">Role</h2>
             <p class="about-para" data-i18n="about.roleText">5th semester Computer Science student, Software Engineering stream @BINUS University Alam Sutera</p>
@@ -52,6 +54,20 @@
               <li class="tag">Cloud Computing</li>
               <li class="tag">AWS</li>
             </ul>
+
+            <!-- dua foto, dua-duanya ke experience.html (bagian yang dituju beda) -->
+            <div class="snapshots">
+              <a href="experience.html#organization" class="snapshot">
+                <span class="tape" aria-hidden="true"></span>
+                <img src="images/about-organization.jpg" alt="" loading="lazy" />
+                <span class="snapshot-caption" data-i18n="about.organization">Organization</span>
+              </a>
+              <a href="experience.html#others" class="snapshot">
+                <span class="tape" aria-hidden="true"></span>
+                <img src="images/about-others.jpg" alt="" loading="lazy" />
+                <span class="snapshot-caption" data-i18n="about.others">Others</span>
+              </a>
+            </div>
           </div>
 
           <div class="sheet-right detail">
@@ -114,7 +130,7 @@
   </div>
 
   <script src="js/projects.js?v=3"></script>
-  <script src="js/notebook.js?v=5"></script>
-  <script src="js/i18n.js?v=6"></script>
+  <script src="js/notebook.js?v=7"></script>
+  <script src="js/i18n.js?v=7"></script>
 </body>
 </html>
