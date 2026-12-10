@@ -13,10 +13,6 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.33 0 0 0 0 0.26 0 0 0 0 0.21 0 0 0 0.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* kerutan kertas lecek (noise + cahaya miring) */
   --crumple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='640'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.008' numOctaves='5' seed='14'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='7' diffuseConstant='1.1'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
-  /* bekas lipatan: garis gelap tipis + bayangan lembut */
-  --folds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 640' preserveAspectRatio='none'%3E%3Cfilter id='s'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 262 C 260 250, 620 278, 1000 248' stroke='%235a4232' stroke-width='14' opacity='.12' filter='url(%23s)'/%3E%3Cpath d='M0 262 C 260 250, 620 278, 1000 248' stroke='%234a3428' stroke-width='1.2' opacity='.35'/%3E%3Cpath d='M610 640 C 700 520, 820 450, 1000 395' stroke='%235a4232' stroke-width='12' opacity='.1' filter='url(%23s)'/%3E%3Cpath d='M610 640 C 700 520, 820 450, 1000 395' stroke='%234a3428' stroke-width='1' opacity='.28'/%3E%3Cpath d='M120 0 C 160 120, 150 200, 230 300' stroke='%234a3428' stroke-width='.8' opacity='.18'/%3E%3C/g%3E%3C/svg%3E");
-  /* noda bekas gelas kopi */
-  --stain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='2' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='9'/%3E%3C/filter%3E%3Cg filter='url(%23r)'%3E%3Ccircle cx='100' cy='100' r='72' fill='%23845a33' opacity='.07'/%3E%3Ccircle cx='100' cy='100' r='74' fill='none' stroke='%237a4f2a' stroke-width='5' opacity='.28'/%3E%3Ccircle cx='102' cy='97' r='70' fill='none' stroke='%237a4f2a' stroke-width='1.5' opacity='.3'/%3E%3Cpath d='M40 150 C 60 185, 140 190, 175 140' fill='none' stroke='%237a4f2a' stroke-width='3' opacity='.18'/%3E%3C/g%3E%3C/svg%3E");
   /* noise besar untuk noda / kotor di kertas */
   --blotch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='500'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 -0.9 0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
 }
@@ -91,7 +87,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     inset 0 0 0.3em rgba(60, 40, 25, 0.6);
 }
 
-/* kertas lecek: kerutan, lipatan, noda kopi (di atas isi, tidak bisa diklik) */
+/* kertas lecek: kerutan (di atas isi, tidak bisa diklik) */
 .page::before {
   content: '';
   position: absolute;
@@ -99,11 +95,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   z-index: 2;
   pointer-events: none;
   border-radius: inherit;
-  background:
-    var(--stain) 86% 8% / 9em 9em no-repeat,
-    var(--stain) 4% 96% / 5em 5em no-repeat,
-    var(--folds) center / 100% 100% no-repeat,
-    var(--crumple) center / cover no-repeat;
+  background: var(--crumple) center / cover no-repeat;
   mix-blend-mode: multiply;
   opacity: 0.8;
 }
