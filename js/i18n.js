@@ -17,6 +17,11 @@ const ID_TEXT = {
   'about.sub': 'Mahasiswa Ilmu Komputer di BINUS, membangun aplikasi web dan mobile.',
   'about.links': 'Tautan:',
 
+  'projects.title': 'Project',
+  'projects.deployed': 'Sudah Rilis',
+  'projects.indev': 'Dalam Pengembangan',
+  'projects.more': 'Lihat semua di GitHub',
+
   'footer': 'Dibuat oleh Jeremy Felix.',
 
   'modal.close': 'Tutup',
