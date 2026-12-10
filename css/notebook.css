@@ -41,10 +41,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
    Semua ukuran di dalam buku pakai em, jadi ikut membesar bersama font-size buku. */
 .book {
   position: relative;
-  width: min(100vw - 120px, (100dvh - 90px) * 1.62);
-  height: min(100dvh - 90px, (100vw - 120px) / 1.45);
+  width: min(100vw - 180px, (86dvh - 60px) * 1.6, 1320px);
+  height: min(86dvh - 60px, (100vw - 180px) / 1.45, 820px);
   margin-top: 2.6em; /* ruang untuk tab */
-  font-size: clamp(16px, 2.25dvh, 25px);
+  font-size: clamp(16px, 2.1dvh, 22px);
 }
 
 .page {
@@ -106,6 +106,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   min-width: 5.6em;
   padding: 0.45em 1em 0.75em;
   border: 0;
+  white-space: nowrap;
   background: var(--tab) var(--grain);
   /* tepi atas kertas sedikit sobek */
   clip-path: polygon(0 6%, 3% 2%, 25% 4%, 48% 0, 70% 3%, 94% 1%, 100% 6%, 100% 100%, 0 100%);
@@ -511,6 +512,32 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   .modal { padding: 16px 8px; }
   .modal-paper { padding: 1.2em 1.1em 1.6em; }
+}
+
+/* ---- HP dimiringkan (landscape): layar lebar tapi pendek ----
+   Buku dibuat hampir penuh layar dan font diperkecil, supaya tidak jadi buku mini dengan tulisan raksasa. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .book {
+    width: calc(100vw - 64px);
+    height: calc(100dvh - 44px);
+    margin: 36px 0 0 18px;
+    font-size: clamp(12px, 3.6dvh, 15px);
+  }
+
+  .spiral { left: -1.5em; width: 2.8em; background-size: 2.8em 0.9em; }
+  .band,
+  .pencil { display: none; }
+
+  .tabs { left: 2em; right: 0.5em; }
+  .tab { min-width: 0; padding: 0.35em 1.1em 0.6em; font-size: 1.2em; }
+
+  .sheet { padding: 1.4em 2em 1.4em 2.6em; }
+  #about { gap: 2em; }
+  .polaroid img { width: 7em; }
+  .detail-title { margin-top: 0.7em; }
+  .detail-actions { margin-top: 0.8em; }
+
+  .footer { padding: 0 2em 1em 2.6em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
