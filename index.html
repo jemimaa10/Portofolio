@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="css/notebook.css?v=8" />
+  <link rel="stylesheet" href="css/notebook.css?v=9" />
 </head>
 <body>
 
@@ -66,13 +66,23 @@
 
         <!-- ===== PROJECTS ===== -->
         <section id="projects" class="sheet sheet-projects">
-          <h1 class="sheet-title"><span data-i18n="projects.title">Projects</span></h1>
+          <div class="projects-head">
+            <h1 class="sheet-title"><span data-i18n="projects.title">Projects</span></h1>
+            <!-- filter platform, logikanya di js/notebook.js -->
+            <div class="filters" role="group" aria-label="Filter projects">
+              <button type="button" class="filter" data-filter="all" aria-pressed="true" data-i18n="projects.filter.all">All</button>
+              <button type="button" class="filter" data-filter="web" aria-pressed="false">Web</button>
+              <button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
+              <button type="button" class="filter" data-filter="both" aria-pressed="false">Web + Mobile</button>
+            </div>
+          </div>
 
           <!-- daftar project diisi js/notebook.js dari js/projects.js -->
-          <h2 data-i18n="projects.deployed" class="group-title">Deployed</h2>
+          <h2 data-i18n="projects.deployed" class="group-title" id="title-deployed">Deployed</h2>
           <div class="project-list" id="list-deployed"></div>
 
-          <h2 data-i18n="projects.indev" class="group-title">In Development</h2>
+          <h2 data-i18n="projects.indev" class="group-title" id="title-indev">In Development</h2>
+          <p class="filter-empty" id="filter-empty" hidden data-i18n="projects.empty">No projects in this category yet.</p>
           <div class="project-list" id="list-indev"></div>
 
           <p class="more">
@@ -97,8 +107,8 @@
     </div>
   </div>
 
-  <script src="js/projects.js?v=2"></script>
-  <script src="js/notebook.js?v=4"></script>
-  <script src="js/i18n.js?v=4"></script>
+  <script src="js/projects.js?v=3"></script>
+  <script src="js/notebook.js?v=5"></script>
+  <script src="js/i18n.js?v=5"></script>
 </body>
 </html>

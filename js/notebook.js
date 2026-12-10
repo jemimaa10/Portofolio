@@ -1,7 +1,7 @@
 // ===== Buku catatan: tab, daftar project, popup galeri =====
 // Data project ada di js/projects.js. Teks Indonesia di field `id` dipakai saat bahasa ID aktif (js/i18n.js).
 
-const PROJECT_ORDER = ['proj-6', 'proj-7', 'proj-1', 'proj-2', 'proj-3', 'proj-4', 'proj-5', 'proj-8'];
+const PROJECT_ORDER = ['proj-6', 'proj-7', 'proj-9', 'proj-1', 'proj-2', 'proj-3', 'proj-4', 'proj-5', 'proj-8'];
 
 const UI_TEXT = {
   en: { open: 'Open:', gallery: 'Gallery', visit: 'Site', live: 'live' },
@@ -68,6 +68,28 @@ function localized(project) {
     deployed: document.getElementById('list-deployed'),
     indev: document.getElementById('list-indev')
   };
+  const titles = {
+    deployed: document.getElementById('title-deployed'),
+    indev: document.getElementById('title-indev')
+  };
+  const filterButtons = [...document.querySelectorAll('.filter')];
+  let activeFilter = 'all';
+
+  // 'both' = project yang ada versi web dan mobile sekaligus
+  function matchesFilter(project) {
+    const platforms = project.platforms || [];
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'both') return platforms.includes('web') && platforms.includes('mobile');
+    return platforms.includes(activeFilter);
+  }
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter;
+      filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      render();
+    });
+  });
 
   function actionButton(label, icon, attrs) {
     const el = document.createElement(attrs.href ? 'a' : 'button');
@@ -82,9 +104,10 @@ function localized(project) {
     lists.deployed.replaceChildren();
     lists.indev.replaceChildren();
 
-    PROJECT_ORDER.forEach((id, i) => {
+    const visible = PROJECT_ORDER.filter(id => projectDetails[id] && matchesFilter(projectDetails[id]));
+
+    visible.forEach((id, i) => {
       const project = projectDetails[id];
-      if (!project) return;
       const t = localized(project);
 
       const item = document.createElement('article');
@@ -128,6 +151,12 @@ function localized(project) {
       item.append(art, body);
       (project.site ? lists.deployed : lists.indev).appendChild(item);
     });
+
+    // sembunyikan judul grup yang kosong setelah difilter
+    Object.keys(lists).forEach(key => {
+      titles[key].hidden = !lists[key].children.length;
+    });
+    document.getElementById('filter-empty').hidden = visible.length > 0;
   }
 
   window.renderProjects = render;

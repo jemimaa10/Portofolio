@@ -1,11 +1,13 @@
 // ===== Data project (dipakai js/notebook.js) =====
 // summary = teks singkat di panel detail, description = teks lengkap di popup galeri.
 // site = link situs live (kalau ada), thumb = gambar kecil (default: gambar pertama).
+// platforms = 'web' dan/atau 'mobile' (dipakai filter di atas daftar project).
 // Field `id` = versi Bahasa Indonesia.
 
 const projectDetails = {
   'proj-1': {
     title: 'Game Session Manager',
+    platforms: ['web'],
     summary: "Managing game sessions in one place.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
@@ -26,6 +28,7 @@ const projectDetails = {
   },
   'proj-2': {
     title: 'LetsMeet',
+    platforms: ['web'],
     summary: "Matching events with sponsors using AI.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
@@ -46,6 +49,7 @@ const projectDetails = {
   },
   'proj-3': {
     title: 'mediaVault',
+    platforms: ['mobile'],
     summary: "Monitoring media across multiple platforms in one app.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
@@ -66,6 +70,7 @@ const projectDetails = {
   },
   'proj-4': {
     title: 'AUTO18',
+    platforms: ['web'],
     summary: "Buying, selling, and trading in used cars, plus a showroom panel with POS and sales reports.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
@@ -86,6 +91,7 @@ const projectDetails = {
   },
   'proj-5': {
     title: 'Honkai Star Retail',
+    platforms: ['mobile'],
     summary: "Buying in game items with a cart, credit wallet, and inventory, plus an admin panel for products.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
@@ -106,6 +112,7 @@ const projectDetails = {
   },
   'proj-6': {
     title: 'Prima Jaya Teknik',
+    platforms: ['web'],
     summary: "A bilingual product catalog with search and a contact page for an industrial gasket distributor.",
     site: 'https://www.primajayateknik.com/',
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
@@ -127,6 +134,7 @@ const projectDetails = {
   },
   'proj-7': {
     title: 'IPtasK',
+    platforms: ['web', 'mobile'],
     summary: "Splitting group tasks with AI and verifying each member's proof of work through peer review.",
     site: 'https://iptask.vercel.app/',
     thumb: 'images/project7-1.png',
@@ -150,6 +158,7 @@ const projectDetails = {
   },
   'proj-8': {
     title: 'SmartPantry',
+    platforms: ['mobile'],
     summary: "Scan ingredients with your camera, let AI identify them, then get recipes ranked by what you already have.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
@@ -166,6 +175,27 @@ const projectDetails = {
       'images/project8-3.png',
       'images/project8-4.png',
       'images/project8-5.png'
+    ]
+  },
+  'proj-9': {
+    title: 'TicTacToe',
+    platforms: ['web'],
+    summary: "An unbeatable tic-tac-toe game.",
+    // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
+    id: {
+      summary: "Game tic-tac-toe yang tidak bisa dikalahkan.",
+      category: "Project 09 · Game Web",
+      description: "Game tic-tac-toe berbasis web dengan mode 2 pemain dan lawan komputer. Level Hard menggunakan algoritma minimax sehingga AI tidak pernah kalah. Dibangun dengan React, TypeScript, dan Tailwind CSS, dengan logika game yang dipisah dari UI dan diuji menggunakan Vitest. Dibuat sebagai tugas seleksi magang."
+    },
+    category: 'Project 09 · Web Game',
+    description: 'A web based tic-tac-toe game with a local two player mode and a mode against the computer. On Hard, the computer plays with the minimax algorithm, so it never loses. Built with React, TypeScript, and Tailwind CSS. The game logic is kept separate from the UI and tested with Vitest. Made as an internship assessment.',
+    github: 'https://github.com/jemimaa10/tic-tac-toe',
+    site: 'https://tictactoe-jeremy.vercel.app/',
+    images: [
+      'images/project9-1.png',
+      'images/project9-2.png',
+      'images/project9-3.png',
+      'images/project9-4.png'
     ]
   }
 };

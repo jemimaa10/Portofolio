@@ -21,6 +21,8 @@ const ID_TEXT = {
   'projects.deployed': 'Sudah Rilis',
   'projects.indev': 'Dalam Pengembangan',
   'projects.more': 'Lihat semua di GitHub',
+  'projects.filter.all': 'Semua',
+  'projects.empty': 'Belum ada project di kategori ini.',
 
   'footer': 'Dibuat oleh Jeremy Felix.',
 

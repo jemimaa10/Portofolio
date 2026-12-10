@@ -368,6 +368,43 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .action-label { display: inline-flex; align-items: center; gap: 0.35em; }
 
 /* ---- Projects: daftar seperti sebelumnya ---- */
+/* judul + filter platform sejajar, turun ke bawah kalau sempit */
+.projects-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em 1.2em;
+  margin-bottom: 0.6em;
+}
+.projects-head .sheet-title { margin: 0; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.5em; }
+
+.filter {
+  padding: 0.15em 0.75em;
+  border: 0;
+  border-radius: 0.3em;
+  background: #ece3d2;
+  box-shadow: 0 0 0 1.5px rgba(60, 45, 35, 0.5), 0.1em 0.15em 0 rgba(60, 45, 35, 0.25);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 1.05em;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: transform 0.15s, background 0.15s, color 0.15s;
+}
+.filter:nth-child(odd) { transform: rotate(2deg); }
+.filter:hover { transform: rotate(0) translateY(-2px); background: #fff8ea; }
+/* yang aktif dilingkari tinta merah */
+.filter[aria-pressed="true"] {
+  background: #fff8ea;
+  box-shadow: 0 0 0 2px var(--red), 0.1em 0.15em 0 rgba(60, 45, 35, 0.25);
+  color: var(--red);
+}
+
+.filter-empty { margin: 1.2em 0 0; color: var(--ink-soft); font-size: 1.15em; }
+
 .group-title {
   margin: 1.2em 0 0.2em;
   font-weight: 400;
