@@ -192,29 +192,3 @@ window.onLangChange = () => {
   if (window.renderProjects) window.renderProjects();
   if (modalState.current) fillGallery(modalState.current);
 };
-
-// ---- Buku sedikit miring mengikuti mouse (efek 3D), hanya di perangkat dengan mouse ----
-(function () {
-  const book = document.querySelector('.book');
-  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const MAX_X = 3;   // derajat, miring atas-bawah
-  const MAX_Y = 4;   // derajat, miring kiri-kanan
-  let frame = 0;
-
-  window.addEventListener('pointermove', event => {
-    if (!fine.matches || reduce.matches) return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const x = event.clientX / window.innerWidth - 0.5;
-      const y = event.clientY / window.innerHeight - 0.5;
-      book.style.setProperty('--rx', `${(-y * MAX_X).toFixed(2)}deg`);
-      book.style.setProperty('--ry', `${(x * MAX_Y).toFixed(2)}deg`);
-    });
-  }, { passive: true });
-
-  document.documentElement.addEventListener('pointerleave', () => {
-    book.style.setProperty('--rx', '0deg');
-    book.style.setProperty('--ry', '0deg');
-  });
-})();
