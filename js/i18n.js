@@ -8,12 +8,10 @@ const ID_TEXT = {
   'nav.projects': 'Project',
 
   'about.title': 'Tentang Saya',
-  'about.para': `
-              Saya mahasiswa Ilmu Komputer yang berfokus pada software engineering, full stack web, mobile development,
-              dan web development. Berpengalaman membangun aplikasi dengan React, Next.js, NestJS, Express.js, dan
-              Flutter, termasuk REST API, fitur real time, dan integrasi AI. Saat ini sedang mencari kesempatan magang
-              sebagai software engineer.
-            `,
+  'about.role': 'Peran',
+  'about.roleText': 'Mahasiswa Ilmu Komputer semester 5, peminatan Software Engineering @BINUS University Alam Sutera',
+  'about.enthusiast': 'Suka mengembangkan aplikasi mobile dan web!',
+  'about.interest': 'Minat',
   'about.sub': 'Mahasiswa Ilmu Komputer di BINUS, membangun aplikasi web dan mobile.',
   'about.links': 'Tautan:',
 

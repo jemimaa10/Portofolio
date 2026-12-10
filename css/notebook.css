@@ -285,6 +285,43 @@ button { font: inherit; color: inherit; cursor: pointer; }
   line-height: 1.45;
 }
 
+/* label kecil ROLE / INTEREST */
+.about-label {
+  margin: 1em 0 0.25em;
+  font-weight: 400;
+  font-size: 1.05em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.sheet-title + .about-label { margin-top: 0.2em; }
+.about-note { margin-top: 0.3em; }
+.about-note i { color: var(--red); }
+
+/* minat: label stiker warna pastel */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55em 0.6em;
+  margin: 0.4em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tag {
+  padding: 0.15em 0.8em;
+  border: 1.5px solid rgba(60, 45, 35, 0.55);
+  border-radius: 999px;
+  font-size: 1.05em;
+  box-shadow: 0.1em 0.15em 0 rgba(60, 45, 35, 0.2);
+  transform: rotate(-1.5deg);
+}
+.tag:nth-child(even) { transform: rotate(1.5deg); }
+.tag-yellow { background: #efe0a6; }
+.tag-pink { background: #ecc6c4; }
+.tag-blue { background: #c3d6e2; }
+.tag-purple { background: #d6c9e4; }
+.tag-green { background: #c7dcbd; }
+
 /* ---- Panel detail (kanan) ---- */
 .detail {
   display: flex;
