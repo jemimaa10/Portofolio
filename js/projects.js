@@ -1,11 +1,15 @@
-// ===== Data project untuk popup galeri (dipakai js/notebook.js) =====
+// ===== Data project (dipakai js/notebook.js) =====
+// summary = teks singkat di panel detail, description = teks lengkap di popup galeri.
+// site = link situs live (kalau ada), thumb = gambar kecil (default: gambar pertama).
 // Field `id` = versi Bahasa Indonesia.
 
 const projectDetails = {
   'proj-1': {
     title: 'Game Session Manager',
+    summary: "Managing game sessions in one place.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
+      summary: "Mengelola sesi game dalam satu tempat.",
       category: "Project 01 · Aplikasi Web",
       description: "Aplikasi web untuk mengelola sesi game dalam satu tempat, dibangun bersama sebagai project tim kampus."
     },
@@ -22,8 +26,10 @@ const projectDetails = {
   },
   'proj-2': {
     title: 'LetsMeet',
+    summary: "Matching events with sponsors using AI.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
+      summary: "Mencocokkan event dengan sponsor menggunakan AI.",
       category: "Project 02 · Platform Sponsorship Event Berbasis AI",
       description: "Platform berbasis AI yang menghubungkan penyelenggara event dengan sponsor, dibangun bersama sebagai project tim kampus."
     },
@@ -40,8 +46,10 @@ const projectDetails = {
   },
   'proj-3': {
     title: 'mediaVault',
+    summary: "Monitoring media across multiple platforms in one app.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
+      summary: "Memantau media dari berbagai platform dalam satu aplikasi.",
       category: "Project 03 · Aplikasi Monitoring Media Lintas Platform",
       description: "Aplikasi untuk memantau media dari berbagai platform dalam satu tempat, dibangun bersama sebagai project tim kampus."
     },
@@ -58,8 +66,10 @@ const projectDetails = {
   },
   'proj-4': {
     title: 'AUTO18',
+    summary: "Buying, selling, and trading in used cars, plus a showroom panel with POS and sales reports.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
+      summary: "Jual beli dan tukar tambah mobil bekas, plus panel showroom dengan POS dan laporan penjualan.",
       category: "Project 04 · Aplikasi Web Showroom Mobil Bekas",
       description: "Aplikasi web untuk showroom mobil bekas yang mencakup dua sisi bisnis. Pembeli bisa menjelajahi marketplace mobil dengan filter detail, laporan inspeksi, simulasi kredit, dan booking test drive. Penjual mendapat estimasi harga instan dan formulir jual atau tukar tambah 3 langkah. Di baliknya ada panel showroom untuk stok mobil, proses penjualan (tunai, transfer, atau kredit dengan tukar tambah), POS aksesoris dan servis dengan struk thermal, serta dashboard dengan laporan penjualan dan ekspor CSV. Dibangun dengan React 18, Vite, Tailwind CSS, dan Motion. Semua data disimpan di localStorage, jadi aplikasi berjalan tanpa backend."
     },
@@ -76,8 +86,10 @@ const projectDetails = {
   },
   'proj-5': {
     title: 'Honkai Star Retail',
+    summary: "Buying in game items with a cart, credit wallet, and inventory, plus an admin panel for products.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
+      summary: "Membeli item in game dengan keranjang, dompet kredit, dan inventaris, plus panel admin untuk produk.",
       category: "Project 05 · Aplikasi Marketplace Mobile",
       description: "Aplikasi marketplace bertema Honkai: Star Rail untuk item in game seperti Light Cone, Relic, material, dan mata uang. Pengguna masuk dengan email atau Google, menjelajahi market, menambahkan item ke keranjang, lalu checkout memakai dompet kredit di dalam aplikasi yang bisa di top up; item yang dibeli masuk ke inventaris. Admin punya panel terpisah untuk menambah, mengubah, dan menghapus produk serta mengelola stok. Dibangun dengan front end Flutter (Provider) dan REST API Node.js + Express.js di atas MySQL, dengan autentikasi JWT, hashing password bcrypt, Google OAuth, dan akses berbasis role untuk admin dan pengguna."
     },
@@ -94,8 +106,11 @@ const projectDetails = {
   },
   'proj-6': {
     title: 'Prima Jaya Teknik',
+    summary: "A bilingual product catalog with search and a contact page for an industrial gasket distributor.",
+    site: 'https://www.primajayateknik.com/',
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
+      summary: "Katalog produk dwibahasa dengan pencarian dan halaman kontak untuk distributor gasket industri.",
       category: "Project 06 · Website Perusahaan & Katalog Produk",
       description: "Website perusahaan hasil freelance untuk Prima Jaya Teknik, distributor produk packing dan gasket industri di Jakarta. Website ini punya katalog produk dwibahasa (Indonesia dan Inggris) dengan lebih dari 130 halaman produk yang dikelompokkan ke Gasket dan Gland Packing, pencarian produk, halaman tentang, dan halaman kontak dengan tautan WhatsApp, telepon, dan email. Backend dibangun dengan ASP.NET Core (.NET 10) dan SQLite: pesan dari formulir kontak disimpan dan diteruskan lewat email melalui SMTP, klik kontak dan kunjungan halaman dicatat sebagai lead, dan endpoint kontak serta lead diberi rate limit.\n\n📌 Catatan: Saya membangun seluruh website dari nol, termasuk desain, front end, dan backend. Deployment dan hosting ditangani oleh klien."
     },
@@ -112,8 +127,12 @@ const projectDetails = {
   },
   'proj-7': {
     title: 'IPtasK',
+    summary: "Splitting group tasks with AI and verifying each member's proof of work through peer review.",
+    site: 'https://iptask.vercel.app/',
+    thumb: 'images/project7-1.png',
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
+      summary: "Membagi tugas kelompok dengan AI dan memverifikasi bukti kerja setiap anggota lewat peer review.",
       category: "Project 07 · Perencana Belajar Kelompok & Habit Tracker",
       description: "Perencana belajar kelompok dan habit tracker di mana setiap tugas butuh bukti. Ketua kelompok memberikan misi dengan deadline, yang bisa berulang harian atau mingguan untuk kebiasaan, atau membiarkan Gemini AI membagi pekerjaan secara adil dengan deadline bertahap. Anggota mengunggah bukti kerja mereka, lalu anggota lain meninjaunya dengan menekan Checked atau Revision; sebuah misi baru terverifikasi setelah semua anggota mengeceknya. Pengguna mendapat pengingat sebelum deadline, dan kalau ada yang melewatkan deadline atau lupa meninjau, IPtasK Bot otomatis memposting pengakuan di feed grup, lengkap dengan caption roasting yang ditulis AI. Setiap grup juga punya chat real time dan daftar anggota. Dibangun dengan Node.js, Express, Socket.IO, dan SQLite (node:sqlite), dengan single page app JavaScript murni dan Gemini API."
     },
@@ -131,8 +150,10 @@ const projectDetails = {
   },
   'proj-8': {
     title: 'SmartPantry',
+    summary: "Scan ingredients with your camera, let AI identify them, then get recipes ranked by what you already have.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
+      summary: "Scan bahan makanan dengan kamera, biarkan AI mengenalinya, lalu dapatkan resep yang diurutkan berdasarkan bahan yang sudah ada.",
       category: "Project 08 · Aplikasi Resep & Pantry Berbasis AI",
       description: "SmartPantry mengubah isi dapur menjadi mesin resep pintar. Arahkan kamera ke bahan makanan dan AI langsung mengenalinya, lalu menambahkannya ke pantry lengkap dengan kategori dan tanggal kedaluwarsa, atau bahan bisa ditambahkan secara manual. Aplikasi kemudian merekomendasikan resep yang bisa langsung dimasak, diurutkan berdasarkan kecocokan dengan bahan yang sudah ada, dengan persentase kecocokan di setiap kartu. Membuka resep akan menampilkan detail lengkap, pencari bahan pengganti untuk bahan yang kurang, dan panduan memasak interaktif langkah demi langkah dengan timer di setiap langkah. Dibangun sebagai aplikasi Android dengan Kotlin."
     },

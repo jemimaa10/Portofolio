@@ -1,45 +1,21 @@
 // ===== Ganti bahasa English / Indonesia =====
 // Teks English ditulis langsung di index.html. Elemen yang punya atribut data-i18n="key"
 // diganti dengan teks dari ID_TEXT di bawah saat bahasa Indonesia dipilih.
-// Deskripsi popup project versi Indonesia ada di js/projects.js, field `id`.
+// Teks project versi Indonesia ada di js/projects.js (field `id`), label tombol di js/notebook.js (UI_TEXT).
 
 const ID_TEXT = {
   'nav.about': 'Tentang',
   'nav.projects': 'Project',
 
-  'hero.sub': 'Calon software engineer. Ilmu Komputer di BINUS.',
-
   'about.title': 'Tentang Saya',
   'about.para': `
-            Saya mahasiswa Ilmu Komputer yang berfokus pada software engineering, full stack web, mobile development,
-            dan web development. Berpengalaman membangun aplikasi dengan React, Next.js, NestJS, Express.js, dan
-            Flutter, termasuk REST API, fitur real time, dan integrasi AI. Saat ini sedang mencari kesempatan magang
-            sebagai software engineer.
-          `,
-
-  'projects.title': 'Project',
-  'projects.deployed': 'Sudah Rilis',
-  'projects.indev': 'Dalam Pengembangan',
-  'projects.more': 'Lihat semua di GitHub',
-  'proj.gallery': 'Galeri',
-  'proj.visit': 'Kunjungi situs',
-
-  'proj6.cat': 'Website Perusahaan &amp; Katalog Produk',
-  'proj6.desc': 'Katalog produk dwibahasa dengan pencarian dan halaman kontak untuk distributor gasket industri.',
-  'proj7.cat': 'Perencana Belajar Kelompok &amp; Habit Tracker',
-  'proj7.desc': 'Membagi tugas kelompok dengan AI dan memverifikasi bukti kerja setiap anggota lewat peer review.',
-  'proj1.cat': 'Aplikasi Web',
-  'proj1.desc': 'Mengelola sesi game dalam satu tempat.',
-  'proj2.cat': 'Platform Sponsorship Event Berbasis AI',
-  'proj2.desc': 'Mencocokkan event dengan sponsor menggunakan AI.',
-  'proj3.cat': 'Aplikasi Monitoring Media Lintas Platform',
-  'proj3.desc': 'Memantau media dari berbagai platform dalam satu aplikasi.',
-  'proj4.cat': 'Aplikasi Web Showroom Mobil Bekas',
-  'proj4.desc': 'Jual beli dan tukar tambah mobil bekas, plus panel showroom dengan POS dan laporan penjualan.',
-  'proj5.cat': 'Aplikasi Marketplace Mobile',
-  'proj5.desc': 'Membeli item in game dengan keranjang, dompet kredit, dan inventaris, plus panel admin untuk produk.',
-  'proj8.cat': 'Aplikasi Resep &amp; Pantry Berbasis AI',
-  'proj8.desc': 'Scan bahan makanan dengan kamera, biarkan AI mengenalinya, lalu dapatkan rekomendasi resep yang diurutkan berdasarkan bahan yang sudah ada.',
+              Saya mahasiswa Ilmu Komputer yang berfokus pada software engineering, full stack web, mobile development,
+              dan web development. Berpengalaman membangun aplikasi dengan React, Next.js, NestJS, Express.js, dan
+              Flutter, termasuk REST API, fitur real time, dan integrasi AI. Saat ini sedang mencari kesempatan magang
+              sebagai software engineer.
+            `,
+  'about.sub': 'Mahasiswa Ilmu Komputer di BINUS, membangun aplikasi web dan mobile.',
+  'about.links': 'Tautan:',
 
   'footer': 'Dibuat oleh Jeremy Felix.',
 
@@ -72,8 +48,8 @@ function applyLang(lang) {
     button.setAttribute('aria-checked', String(lang === 'id'));
   });
 
-  // Popup project yang sedang terbuka ikut ganti bahasa
-  if (typeof window.refreshOpenModal === 'function') window.refreshOpenModal();
+  // Panel detail dan popup project ikut ganti bahasa (js/notebook.js)
+  if (typeof window.onLangChange === 'function') window.onLangChange();
 }
 
 applyLang(getLang());
