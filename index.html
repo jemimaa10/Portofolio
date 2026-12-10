@@ -13,204 +13,209 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Nunito:wght@400;600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="css/notebook.css?v=1" />
+  <link rel="stylesheet" href="css/notebook.css?v=2" />
 </head>
 <body>
 
-  <main class="paper">
+  <div class="book">
 
-    <!-- ===== HEADER ===== -->
-    <header class="top">
-      <nav class="top-links">
-        <a data-i18n="nav.about" href="#about">About</a>
-        <a data-i18n="nav.projects" href="#projects">Projects</a>
-        <a href="assets/Jeremy_Felix_Resume.pdf" download="Jeremy_Felix_Resume.pdf">Resume</a>
-      </nav>
+    <!-- tab di atas buku = navbar, scroll isi halaman ke section (js/notebook.js) -->
+    <nav class="tabs" aria-label="Sections">
+      <a href="#about" class="tab is-active" data-i18n="nav.about">About</a>
+      <a href="#projects" class="tab" data-i18n="nav.projects">Projects</a>
       <!-- switch bahasa (js/i18n.js) -->
-      <button type="button" class="lang-toggle" role="switch" aria-checked="false" aria-label="Bahasa Indonesia" title="English / Bahasa Indonesia">
+      <button type="button" class="tab tab-lang lang-toggle" role="switch" aria-checked="false" aria-label="Bahasa Indonesia" title="English / Bahasa Indonesia">
         <span class="lang-en">EN</span> / <span class="lang-id">ID</span>
       </button>
-    </header>
+    </nav>
 
-    <h1 class="title">Jeremy-<span class="ink-blue">Felix</span><span class="ink-red">.</span></h1>
-    <p data-i18n="hero.sub" class="subtitle">Software engineer in the making. Computer Science at BINUS.</p>
+    <div class="spiral" aria-hidden="true"></div>
+    <div class="pencil" aria-hidden="true"></div>
 
-    <!-- ===== ABOUT ===== -->
-    <section id="about" class="section">
-      <h2 class="hand-title"><span data-i18n="about.title">About Me</span></h2>
+    <div class="page">
+      <main class="scroller" id="scroller">
 
-      <div class="about">
-        <figure class="polaroid">
-          <span class="tape" aria-hidden="true"></span>
-          <img src="images/foto-sticker-about.jpg" alt="Jeremy Felix" />
-        </figure>
-        <div class="about-text">
-          <p data-i18n="about.para">
-            I'm a Computer Science student focused on software engineering, full stack web, mobile development,
-            and web development. Experienced building applications with React, Next.js, NestJS, Express.js, and
-            Flutter, including REST APIs, real time features, and AI integration. Seeking a software engineering
-            internship.
-          </p>
-          <div class="about-links">
-            <a href="https://github.com/jemimaa10" target="_blank" rel="noopener" class="chip"><i class="fab fa-github"></i> GitHub</a>
-            <a href="https://www.linkedin.com/in/jeremy-felix-5b7447326/" target="_blank" rel="noopener" class="chip"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-            <a href="assets/Jeremy_Felix_Resume.pdf" download="Jeremy_Felix_Resume.pdf" class="chip"><i class="fas fa-file-arrow-down"></i> Resume</a>
-          </div>
-        </div>
-      </div>
-    </section>
+        <h1 class="title">Jeremy-<span class="ink-blue">Felix</span><span class="ink-red">.</span></h1>
+        <p data-i18n="hero.sub" class="subtitle">Software engineer in the making. Computer Science at BINUS.</p>
 
-    <!-- ===== PROJECTS ===== -->
-    <section id="projects" class="section">
-      <h2 class="hand-title"><span data-i18n="projects.title">Projects</span></h2>
+        <!-- ===== ABOUT ===== -->
+        <section id="about" class="section">
+          <h2 class="hand-title"><span data-i18n="about.title">About Me</span></h2>
 
-      <h3 data-i18n="projects.deployed" class="group-title">Deployed</h3>
-      <div class="project-list">
-
-        <article class="project">
-          <button type="button" class="project-thumb" data-project="proj-6" aria-label="Open Prima Jaya Teknik gallery">
-            <img src="images/project6-1.png" alt="" loading="lazy" />
-          </button>
-          <div class="project-body">
-            <span class="project-num ink-blue">01</span>
-            <h4>Prima Jaya Teknik <span class="live">live</span></h4>
-            <p data-i18n="proj6.cat" class="project-cat">Company Website &amp; Product Catalog</p>
-            <p data-i18n="proj6.desc" class="project-desc">A bilingual product catalog with search and a contact page for an industrial gasket distributor.</p>
-            <div class="project-links">
-              <button type="button" data-project="proj-6" data-i18n="proj.gallery" class="link-btn">Gallery</button>
-              <a href="https://www.primajayateknik.com/" target="_blank" rel="noopener" data-i18n="proj.visit" class="link-btn">Visit site</a>
-              <a href="https://github.com/jemimaa10/PrimaJayaTeknik" target="_blank" rel="noopener" class="link-btn">GitHub</a>
+          <div class="about">
+            <figure class="polaroid">
+              <span class="tape" aria-hidden="true"></span>
+              <img src="images/foto-sticker-about.jpg" alt="Jeremy Felix" />
+            </figure>
+            <div class="about-text">
+              <p data-i18n="about.para">
+                I'm a Computer Science student focused on software engineering, full stack web, mobile development,
+                and web development. Experienced building applications with React, Next.js, NestJS, Express.js, and
+                Flutter, including REST APIs, real time features, and AI integration. Seeking a software engineering
+                internship.
+              </p>
+              <div class="about-links">
+                <a href="https://github.com/jemimaa10" target="_blank" rel="noopener" class="chip"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://www.linkedin.com/in/jeremy-felix-5b7447326/" target="_blank" rel="noopener" class="chip"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                <a href="assets/Jeremy_Felix_Resume.pdf" download="Jeremy_Felix_Resume.pdf" class="chip"><i class="fas fa-file-arrow-down"></i> Resume</a>
+              </div>
             </div>
           </div>
-        </article>
+        </section>
 
-        <article class="project">
-          <button type="button" class="project-thumb" data-project="proj-7" aria-label="Open IPtasK gallery">
-            <img src="images/project7-1.png" alt="" loading="lazy" />
-          </button>
-          <div class="project-body">
-            <span class="project-num ink-red">02</span>
-            <h4>IPtasK <span class="live">live</span></h4>
-            <p data-i18n="proj7.cat" class="project-cat">Group Study Planner &amp; Habit Tracker</p>
-            <p data-i18n="proj7.desc" class="project-desc">Splitting group tasks with AI and verifying each member's proof of work through peer review.</p>
-            <div class="project-links">
-              <button type="button" data-project="proj-7" data-i18n="proj.gallery" class="link-btn">Gallery</button>
-              <a href="https://iptask.vercel.app/" target="_blank" rel="noopener" data-i18n="proj.visit" class="link-btn">Visit site</a>
-              <a href="https://github.com/jemimaa10/IPtasK" target="_blank" rel="noopener" class="link-btn">GitHub</a>
-            </div>
+        <!-- ===== PROJECTS ===== -->
+        <section id="projects" class="section">
+          <h2 class="hand-title"><span data-i18n="projects.title">Projects</span></h2>
+
+          <h3 data-i18n="projects.deployed" class="group-title">Deployed</h3>
+          <div class="project-list">
+
+            <article class="project">
+              <button type="button" class="project-thumb" data-project="proj-6" aria-label="Open Prima Jaya Teknik gallery">
+                <img src="images/project6-1.png" alt="" loading="lazy" />
+              </button>
+              <div class="project-body">
+                <span class="project-num ink-blue">01</span>
+                <h4>Prima Jaya Teknik <span class="live">live</span></h4>
+                <p data-i18n="proj6.cat" class="project-cat">Company Website &amp; Product Catalog</p>
+                <p data-i18n="proj6.desc" class="project-desc">A bilingual product catalog with search and a contact page for an industrial gasket distributor.</p>
+                <div class="project-links">
+                  <button type="button" data-project="proj-6" data-i18n="proj.gallery" class="link-btn">Gallery</button>
+                  <a href="https://www.primajayateknik.com/" target="_blank" rel="noopener" data-i18n="proj.visit" class="link-btn">Visit site</a>
+                  <a href="https://github.com/jemimaa10/PrimaJayaTeknik" target="_blank" rel="noopener" class="link-btn">GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <button type="button" class="project-thumb" data-project="proj-7" aria-label="Open IPtasK gallery">
+                <img src="images/project7-1.png" alt="" loading="lazy" />
+              </button>
+              <div class="project-body">
+                <span class="project-num ink-red">02</span>
+                <h4>IPtasK <span class="live">live</span></h4>
+                <p data-i18n="proj7.cat" class="project-cat">Group Study Planner &amp; Habit Tracker</p>
+                <p data-i18n="proj7.desc" class="project-desc">Splitting group tasks with AI and verifying each member's proof of work through peer review.</p>
+                <div class="project-links">
+                  <button type="button" data-project="proj-7" data-i18n="proj.gallery" class="link-btn">Gallery</button>
+                  <a href="https://iptask.vercel.app/" target="_blank" rel="noopener" data-i18n="proj.visit" class="link-btn">Visit site</a>
+                  <a href="https://github.com/jemimaa10/IPtasK" target="_blank" rel="noopener" class="link-btn">GitHub</a>
+                </div>
+              </div>
+            </article>
+
           </div>
-        </article>
 
-      </div>
+          <h3 data-i18n="projects.indev" class="group-title">In Development</h3>
+          <div class="project-list">
 
-      <h3 data-i18n="projects.indev" class="group-title">In Development</h3>
-      <div class="project-list">
+            <article class="project">
+              <button type="button" class="project-thumb" data-project="proj-1" aria-label="Open Game Session Manager gallery">
+                <img src="images/project1-1.png" alt="" loading="lazy" />
+              </button>
+              <div class="project-body">
+                <span class="project-num ink-blue">03</span>
+                <h4>Game Session Manager</h4>
+                <p data-i18n="proj1.cat" class="project-cat">Web Application</p>
+                <p data-i18n="proj1.desc" class="project-desc">Managing game sessions in one place.</p>
+                <div class="project-links">
+                  <button type="button" data-project="proj-1" data-i18n="proj.gallery" class="link-btn">Gallery</button>
+                  <a href="https://github.com/Jessssswill/PlayHub-SoftwareArchitecture" target="_blank" rel="noopener" class="link-btn">GitHub</a>
+                </div>
+              </div>
+            </article>
 
-        <article class="project">
-          <button type="button" class="project-thumb" data-project="proj-1" aria-label="Open Game Session Manager gallery">
-            <img src="images/project1-1.png" alt="" loading="lazy" />
-          </button>
-          <div class="project-body">
-            <span class="project-num ink-blue">03</span>
-            <h4>Game Session Manager</h4>
-            <p data-i18n="proj1.cat" class="project-cat">Web Application</p>
-            <p data-i18n="proj1.desc" class="project-desc">Managing game sessions in one place.</p>
-            <div class="project-links">
-              <button type="button" data-project="proj-1" data-i18n="proj.gallery" class="link-btn">Gallery</button>
-              <a href="https://github.com/Jessssswill/PlayHub-SoftwareArchitecture" target="_blank" rel="noopener" class="link-btn">GitHub</a>
-            </div>
+            <article class="project">
+              <button type="button" class="project-thumb" data-project="proj-2" aria-label="Open LetsMeet gallery">
+                <img src="images/project2-1.png" alt="" loading="lazy" />
+              </button>
+              <div class="project-body">
+                <span class="project-num ink-red">04</span>
+                <h4>LetsMeet</h4>
+                <p data-i18n="proj2.cat" class="project-cat">AI-Powered Event Sponsorship Platform</p>
+                <p data-i18n="proj2.desc" class="project-desc">Matching events with sponsors using AI.</p>
+                <div class="project-links">
+                  <button type="button" data-project="proj-2" data-i18n="proj.gallery" class="link-btn">Gallery</button>
+                  <a href="https://github.com/jeremzhg/LetsMeet" target="_blank" rel="noopener" class="link-btn">GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <button type="button" class="project-thumb" data-project="proj-3" aria-label="Open mediaVault gallery">
+                <img src="images/project3-1.png" alt="" loading="lazy" />
+              </button>
+              <div class="project-body">
+                <span class="project-num ink-blue">05</span>
+                <h4>mediaVault</h4>
+                <p data-i18n="proj3.cat" class="project-cat">Cross Platform Media Monitoring App</p>
+                <p data-i18n="proj3.desc" class="project-desc">Monitoring media across multiple platforms in one app.</p>
+                <div class="project-links">
+                  <button type="button" data-project="proj-3" data-i18n="proj.gallery" class="link-btn">Gallery</button>
+                  <a href="https://github.com/Agerbav/mediaVault" target="_blank" rel="noopener" class="link-btn">GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <button type="button" class="project-thumb" data-project="proj-4" aria-label="Open AUTO18 gallery">
+                <img src="images/project4-1.png" alt="" loading="lazy" />
+              </button>
+              <div class="project-body">
+                <span class="project-num ink-red">06</span>
+                <h4>AUTO18</h4>
+                <p data-i18n="proj4.cat" class="project-cat">Used Car Showroom Web App</p>
+                <p data-i18n="proj4.desc" class="project-desc">Buying, selling, and trading in used cars, plus a showroom panel with POS and sales reports.</p>
+                <div class="project-links">
+                  <button type="button" data-project="proj-4" data-i18n="proj.gallery" class="link-btn">Gallery</button>
+                  <a href="https://github.com/jemimaa10/Jual-beli-mobil" target="_blank" rel="noopener" class="link-btn">GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <button type="button" class="project-thumb" data-project="proj-5" aria-label="Open Honkai Star Retail gallery">
+                <img src="images/project5-1.png" alt="" loading="lazy" />
+              </button>
+              <div class="project-body">
+                <span class="project-num ink-blue">07</span>
+                <h4>Honkai Star Retail</h4>
+                <p data-i18n="proj5.cat" class="project-cat">Mobile Marketplace App</p>
+                <p data-i18n="proj5.desc" class="project-desc">Buying in game items with a cart, credit wallet, and inventory, plus an admin panel for products.</p>
+                <div class="project-links">
+                  <button type="button" data-project="proj-5" data-i18n="proj.gallery" class="link-btn">Gallery</button>
+                  <a href="https://github.com/jemimaa10/HonkaiStarRetail" target="_blank" rel="noopener" class="link-btn">GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <button type="button" class="project-thumb" data-project="proj-8" aria-label="Open SmartPantry gallery">
+                <img src="images/project8-1.png" alt="" loading="lazy" />
+              </button>
+              <div class="project-body">
+                <span class="project-num ink-red">08</span>
+                <h4>SmartPantry</h4>
+                <p data-i18n="proj8.cat" class="project-cat">AI-Powered Recipe &amp; Pantry App</p>
+                <p data-i18n="proj8.desc" class="project-desc">Scan ingredients with your camera, let AI identify them, then get recipe recommendations ranked by how much you can already cook.</p>
+                <div class="project-links">
+                  <button type="button" data-project="proj-8" data-i18n="proj.gallery" class="link-btn">Gallery</button>
+                  <a href="https://github.com/jemimaa10/SmartPantry" target="_blank" rel="noopener" class="link-btn">GitHub</a>
+                </div>
+              </div>
+            </article>
+
           </div>
-        </article>
 
-        <article class="project">
-          <button type="button" class="project-thumb" data-project="proj-2" aria-label="Open LetsMeet gallery">
-            <img src="images/project2-1.png" alt="" loading="lazy" />
-          </button>
-          <div class="project-body">
-            <span class="project-num ink-red">04</span>
-            <h4>LetsMeet</h4>
-            <p data-i18n="proj2.cat" class="project-cat">AI-Powered Event Sponsorship Platform</p>
-            <p data-i18n="proj2.desc" class="project-desc">Matching events with sponsors using AI.</p>
-            <div class="project-links">
-              <button type="button" data-project="proj-2" data-i18n="proj.gallery" class="link-btn">Gallery</button>
-              <a href="https://github.com/jeremzhg/LetsMeet" target="_blank" rel="noopener" class="link-btn">GitHub</a>
-            </div>
-          </div>
-        </article>
+          <a href="https://github.com/jemimaa10" target="_blank" rel="noopener" data-i18n="projects.more" class="big-btn">See all on GitHub</a>
+        </section>
 
-        <article class="project">
-          <button type="button" class="project-thumb" data-project="proj-3" aria-label="Open mediaVault gallery">
-            <img src="images/project3-1.png" alt="" loading="lazy" />
-          </button>
-          <div class="project-body">
-            <span class="project-num ink-blue">05</span>
-            <h4>mediaVault</h4>
-            <p data-i18n="proj3.cat" class="project-cat">Cross Platform Media Monitoring App</p>
-            <p data-i18n="proj3.desc" class="project-desc">Monitoring media across multiple platforms in one app.</p>
-            <div class="project-links">
-              <button type="button" data-project="proj-3" data-i18n="proj.gallery" class="link-btn">Gallery</button>
-              <a href="https://github.com/Agerbav/mediaVault" target="_blank" rel="noopener" class="link-btn">GitHub</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project">
-          <button type="button" class="project-thumb" data-project="proj-4" aria-label="Open AUTO18 gallery">
-            <img src="images/project4-1.png" alt="" loading="lazy" />
-          </button>
-          <div class="project-body">
-            <span class="project-num ink-red">06</span>
-            <h4>AUTO18</h4>
-            <p data-i18n="proj4.cat" class="project-cat">Used Car Showroom Web App</p>
-            <p data-i18n="proj4.desc" class="project-desc">Buying, selling, and trading in used cars, plus a showroom panel with POS and sales reports.</p>
-            <div class="project-links">
-              <button type="button" data-project="proj-4" data-i18n="proj.gallery" class="link-btn">Gallery</button>
-              <a href="https://github.com/jemimaa10/Jual-beli-mobil" target="_blank" rel="noopener" class="link-btn">GitHub</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project">
-          <button type="button" class="project-thumb" data-project="proj-5" aria-label="Open Honkai Star Retail gallery">
-            <img src="images/project5-1.png" alt="" loading="lazy" />
-          </button>
-          <div class="project-body">
-            <span class="project-num ink-blue">07</span>
-            <h4>Honkai Star Retail</h4>
-            <p data-i18n="proj5.cat" class="project-cat">Mobile Marketplace App</p>
-            <p data-i18n="proj5.desc" class="project-desc">Buying in game items with a cart, credit wallet, and inventory, plus an admin panel for products.</p>
-            <div class="project-links">
-              <button type="button" data-project="proj-5" data-i18n="proj.gallery" class="link-btn">Gallery</button>
-              <a href="https://github.com/jemimaa10/HonkaiStarRetail" target="_blank" rel="noopener" class="link-btn">GitHub</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project">
-          <button type="button" class="project-thumb" data-project="proj-8" aria-label="Open SmartPantry gallery">
-            <img src="images/project8-1.png" alt="" loading="lazy" />
-          </button>
-          <div class="project-body">
-            <span class="project-num ink-red">08</span>
-            <h4>SmartPantry</h4>
-            <p data-i18n="proj8.cat" class="project-cat">AI-Powered Recipe &amp; Pantry App</p>
-            <p data-i18n="proj8.desc" class="project-desc">Scan ingredients with your camera, let AI identify them, then get recipe recommendations ranked by how much you can already cook.</p>
-            <div class="project-links">
-              <button type="button" data-project="proj-8" data-i18n="proj.gallery" class="link-btn">Gallery</button>
-              <a href="https://github.com/jemimaa10/SmartPantry" target="_blank" rel="noopener" class="link-btn">GitHub</a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <a href="https://github.com/jemimaa10" target="_blank" rel="noopener" data-i18n="projects.more" class="big-btn">See all on GitHub</a>
-    </section>
-
-    <footer class="footer">
-      <p data-i18n="footer">Made by Jeremy Felix.</p>
-    </footer>
-  </main>
+        <footer class="footer">
+          <p data-i18n="footer">Made by Jeremy Felix.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
 
   <!-- popup galeri project (js/notebook.js) -->
   <div id="project-modal" class="modal" hidden>
@@ -225,7 +230,7 @@
   </div>
 
   <script src="js/projects.js?v=1"></script>
-  <script src="js/notebook.js?v=1"></script>
+  <script src="js/notebook.js?v=2"></script>
   <script src="js/i18n.js?v=2"></script>
 </body>
 </html>

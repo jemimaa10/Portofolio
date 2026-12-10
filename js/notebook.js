@@ -1,3 +1,41 @@
+// ===== Tab di atas buku: scroll isi halaman ke section =====
+(function () {
+  const scroller = document.getElementById('scroller');
+  const tabs = [...document.querySelectorAll('.tabs a[href^="#"]')];
+  const sections = tabs.map(tab => document.querySelector(tab.getAttribute('href')));
+
+  function setActive(index) {
+    tabs.forEach((tab, i) => {
+      tab.classList.toggle('is-active', i === index);
+      if (i === index) tab.setAttribute('aria-current', 'true');
+      else tab.removeAttribute('aria-current');
+    });
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', event => {
+      event.preventDefault();
+      // section pertama = paling atas halaman (judul ikut terlihat)
+      const top = i === 0 ? 0 : sections[i].offsetTop - 16;
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scroller.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+      setActive(i);
+    });
+  });
+
+  // tab aktif mengikuti posisi scroll
+  function update() {
+    const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4;
+    let index = 0;
+    sections.forEach((section, i) => {
+      if (section.offsetTop - scroller.clientHeight / 3 <= scroller.scrollTop) index = i;
+    });
+    setActive(atBottom ? sections.length - 1 : index);
+  }
+  scroller.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
 // ===== Popup galeri project =====
 // Data project ada di js/projects.js. Teks Indonesia di field `id` dipakai saat bahasa ID aktif (js/i18n.js).
 

@@ -20,11 +20,16 @@
 
 html { scroll-behavior: smooth; }
 
+html,
+body { height: 100%; }
+
 body {
   margin: 0;
-  padding: 48px 16px;
-  min-height: 100vh;
-  background: var(--desk);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  /* meja gelap seperti layar inventory game */
+  background: radial-gradient(ellipse at center, #3a2f26 0%, #1f1914 60%, #120e0b 100%);
   color: var(--ink);
   font-family: var(--body);
   font-size: 16px;
@@ -38,13 +43,59 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ink-blue { color: var(--blue); }
 .ink-red { color: var(--red); }
 
-/* ---- Kertas ---- */
-.paper {
+/* ---- Buku (ukuran tetap, hanya isi halaman yang di-scroll) ---- */
+.book {
   position: relative;
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 28px 56px 32px var(--gutter);
-  background-color: var(--paper);
+  width: min(1000px, 100vw - 96px);
+  height: min(720px, 100dvh - 100px);
+  margin-top: 38px; /* ruang untuk tab */
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--paper);
+  border-radius: 6px 14px 14px 6px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.55),
+    0 2px 0 #e6dcc8,
+    0 4px 0 #d8ccb4,
+    0 6px 0 #c9bca2;
+}
+
+/* garis margin merah (tidak ikut scroll) */
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gutter) - 50px);
+  z-index: 2;
+  width: 2px;
+  background: var(--margin);
+  pointer-events: none;
+}
+
+/* bayangan halus di tepi halaman biar terasa kertas */
+.page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 40px rgba(120, 90, 50, 0.12);
+}
+
+.scroller {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 36px 64px 36px var(--gutter);
+  /* garis buku ikut ter-scroll bersama isi */
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
@@ -52,61 +103,113 @@ button { font: inherit; color: inherit; cursor: pointer; }
     var(--rule) calc(var(--line) - 1px),
     var(--rule) var(--line)
   );
-  background-position: 0 30px;
-  border-radius: 4px;
-  box-shadow: 0 18px 40px rgba(80, 60, 30, 0.16), 0 2px 6px rgba(80, 60, 30, 0.08);
+  background-attachment: local;
+  scrollbar-width: thin;
+  scrollbar-color: #b9ad97 transparent;
 }
 
-/* garis margin merah */
-.paper::before {
-  content: '';
+.scroller::-webkit-scrollbar { width: 8px; }
+.scroller::-webkit-scrollbar-thumb { background: #b9ad97; border-radius: 8px; }
+
+/* ---- Tab = navbar ---- */
+.tabs {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--gutter) - 50px);
-  width: 2px;
-  background: var(--margin);
-}
-
-/* ---- Header ---- */
-.top {
+  bottom: 100%;
+  left: 70px;
+  right: 40px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  font-weight: 700;
-  font-size: 15px;
+  gap: 8px;
 }
 
-.top-links { display: flex; gap: 22px; flex-wrap: wrap; }
-
-.top-links a,
-.lang-toggle {
+.tab {
+  position: relative;
+  top: 6px;
+  padding: 8px 26px 12px;
+  background: #e4d9c4;
+  border: 0;
+  border-radius: 10px 10px 0 0;
+  box-shadow: inset 0 -6px 8px -6px rgba(0, 0, 0, 0.25);
   color: var(--ink-soft);
+  font-family: var(--hand);
+  font-size: 22px;
+  line-height: 1.2;
   text-decoration: none;
-  border-bottom: 1.5px solid currentColor;
-  padding-bottom: 1px;
+  transition: top 0.15s, background 0.15s, color 0.15s;
 }
 
-.top-links a:hover,
-.lang-toggle:hover { color: var(--ink); }
+.tab:hover { top: 2px; color: var(--ink); }
 
-.lang-toggle {
-  background: none;
-  border-top: 0;
-  border-left: 0;
-  border-right: 0;
-  padding: 0 0 1px;
-  font-weight: 700;
+.tab.is-active {
+  z-index: 2;
+  top: 2px;
+  background: var(--paper);
+  box-shadow: none;
+  color: var(--ink);
 }
+
+.tab-lang { margin-left: auto; font-size: 20px; }
 
 .lang-toggle .lang-en,
 .lang-toggle[aria-checked="true"] .lang-id { color: var(--ink); }
 .lang-toggle .lang-id,
 .lang-toggle[aria-checked="true"] .lang-en { color: #aaa69e; }
 
+/* ---- Jilid spiral ---- */
+.spiral {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: -26px;
+  z-index: 3;
+  width: 56px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='22'%3E%3Ccircle cx='44' cy='13' r='4' fill='%23241d17'/%3E%3Cpath d='M44 13 C 40 2, 8 2, 6 11 C 5 16, 14 17, 18 15' fill='none' stroke='%233b352c' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M43 12 C 39 3, 9 3, 7 10' fill='none' stroke='%23d8d2c4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-size: 56px 22px;
+}
+
+/* ---- Pensil ---- */
+.pencil {
+  position: absolute;
+  top: 22%;
+  right: -22px;
+  z-index: 0;
+  width: 16px;
+  height: 300px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #c98f00 0 30%, #f2c230 30% 70%, #d9a106 70%);
+  box-shadow: 3px 6px 10px rgba(0, 0, 0, 0.45);
+  transform: rotate(2deg);
+}
+
+/* penghapus + ring logam */
+.pencil::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 16px;
+  height: 30px;
+  border-radius: 4px 4px 0 0;
+  background:
+    linear-gradient(#c9a3a0 0 12px, transparent 12px),
+    linear-gradient(90deg, #8d8a82, #d6d2c8 50%, #8d8a82);
+}
+
+/* ujung kayu + grafit */
+.pencil::after {
+  content: '';
+  position: absolute;
+  bottom: -34px;
+  left: 0;
+  width: 16px;
+  height: 34px;
+  background: linear-gradient(transparent 70%, #333 70%), #e7c99a;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
 .title {
-  margin: 40px 0 0;
+  margin: 8px 0 0;
   font-family: var(--hand);
   font-weight: 400;
   font-size: clamp(48px, 8vw, 72px);
@@ -122,7 +225,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* ---- Section ---- */
-.section { padding-top: 56px; scroll-margin-top: 24px; }
+.section { padding-top: 56px; }
 
 .hand-title {
   margin: 0 0 24px;
@@ -422,14 +525,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---- HP ---- */
 @media (max-width: 720px) {
-  :root { --gutter: 56px; }
+  :root { --gutter: 50px; }
 
-  body { padding: 20px 10px; }
+  .book {
+    width: calc(100vw - 28px);
+    height: calc(100dvh - 64px);
+    margin: 44px 0 0 10px;
+  }
 
-  .paper { padding: 22px 20px 28px var(--gutter); }
-  .paper::before { left: calc(var(--gutter) - 18px); }
+  .scroller { padding: 24px 18px 28px var(--gutter); }
+  .page::before { left: calc(var(--gutter) - 14px); }
 
-  .title { margin-top: 28px; }
+  .spiral { left: -18px; width: 40px; background-size: 40px 16px; }
+  .pencil { display: none; }
+
+  .tabs { left: 30px; right: 6px; gap: 5px; }
+  .tab { padding: 6px 14px 10px; font-size: 19px; }
+  .tab-lang { font-size: 17px; padding-inline: 10px; }
 
   .about { grid-template-columns: 1fr; gap: 28px; }
   .polaroid { width: 170px; margin: 8px auto 0; }
