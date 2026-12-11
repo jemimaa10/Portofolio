@@ -805,7 +805,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   .sheet { min-height: 0; padding: 1.6em 1.1em 1.8em 2.2em; }
 
-  #about { grid-template-columns: 1fr; gap: 1.8em; }
+  /* HP: urutan jadi sapaan + judul, lalu foto profil, baru Role/Interest/foto kenangan */
+  #about { display: flex; flex-direction: column; gap: 0; }
+  #about .sheet-left { display: contents; }
+  #about .sheet-left > * { order: 2; }
+  #about .typer,
+  #about .sheet-title { order: 0; }
+  #about .detail { order: 1; margin: 0.6em 0 1.2em; }
+
+  /* dua foto kenangan berdampingan, mengecil mengikuti layar */
+  .snapshots { flex-wrap: nowrap; gap: 1.2em; padding-left: 0; }
+  .snapshot { flex: 1 1 0; min-width: 0; }
+  .snapshot img { width: 100%; }
+  .snapshot-caption { font-size: 1.15em; }
 
   .sheet-title { font-size: 2.3em; }
   .about-para { font-size: 1.2em; }
