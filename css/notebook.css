@@ -45,8 +45,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
    Semua ukuran di dalam buku pakai em, jadi ikut membesar bersama font-size buku. */
 .book {
   position: relative;
-  width: min(100vw - 180px, (86dvh - 60px) * 1.6, 1320px);
-  height: min(86dvh - 60px, (100vw - 180px) / 1.45, 820px);
+  width: min(100vw - 150px, (91dvh - 60px) * 1.6, 1400px);
+  height: min(91dvh - 60px, (100vw - 150px) / 1.45, 870px);
   margin-top: 2.6em; /* ruang untuk tab */
   font-size: clamp(16px, 2.1dvh, 22px);
 }
@@ -632,6 +632,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   mask-size: 160px 60px;
 }
 #projects .group-title:nth-of-type(even) { transform: rotate(2deg); }
+/* jarak lebih lega antara project terakhir yang Deployed dan cap In Development */
+#projects #title-indev { margin-top: 2.4em; }
 
 .project {
   display: grid;
