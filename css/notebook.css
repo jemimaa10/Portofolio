@@ -124,6 +124,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   scroll-snap-type: y proximity;
   scrollbar-width: thin;
   scrollbar-color: rgba(60, 45, 35, 0.35) transparent;
+  container-type: size; /* tinggi halaman yang kelihatan (100cqh), dipakai panel foto About */
 }
 
 .scroller::-webkit-scrollbar { width: 8px; }
@@ -266,7 +267,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   gap: 2.5em;
 }
 /* kiri mulai dari atas, panel foto kanan tetap di tengah */
-#about .detail { align-self: center; }
+/* panel foto profil: selalu di tengah bagian halaman yang kelihatan,
+   walau isi kiri lebih tinggi dari halaman (misalnya di tablet) */
+#about .detail {
+  position: sticky;
+  top: 2.2em;
+  align-self: start;
+  height: calc(100cqh - 4.4em);
+  justify-content: center;
+}
 
 .sheet-left { min-width: 0; }
 
@@ -805,14 +814,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   .sheet { min-height: 0; padding: 1.6em 1.1em 1.8em 2.2em; }
 
-  /* HP: urutan jadi sapaan + judul, lalu foto profil, baru Role/Interest/foto kenangan */
-  #about { display: flex; flex-direction: column; gap: 0; }
-  #about .sheet-left { display: contents; }
-  #about .sheet-left > * { order: 2; }
-  #about .typer,
-  #about .sheet-title { order: 0; }
-  #about .detail { order: 1; margin: 0.6em 0 1.2em; }
-
   /* dua foto kenangan berdampingan, mengecil mengikuti layar */
   .snapshots { flex-wrap: nowrap; gap: 1.2em; padding-left: 0; }
   .snapshot { flex: 1 1 0; min-width: 0; }
@@ -829,6 +830,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   .modal { padding: 16px 8px; }
   .modal-paper { padding: 1.2em 1.1em 1.6em; }
+}
+
+/* ---- HP dan tablet tegak: About jadi satu kolom ----
+   urutan: sapaan + judul, lalu foto profil, baru Role/Interest/foto kenangan */
+@media (max-width: 720px), (orientation: portrait) and (max-width: 1100px) {
+  #about { display: flex; flex-direction: column; gap: 0; }
+  #about .sheet-left { display: contents; }
+  #about .sheet-left > * { order: 2; }
+  #about .typer,
+  #about .sheet-title { order: 0; }
+  #about .detail { order: 1; position: static; align-self: center; height: auto; margin: 0.6em 0 1.2em; }
+}
+
+/* ---- Tablet tegak: buku memenuhi layar, tidak jadi buku melebar yang kecil di tengah ---- */
+@media (orientation: portrait) and (min-width: 721px) and (max-width: 1100px) {
+  .book {
+    width: calc(100vw - 150px);
+    height: calc(100dvh - 110px);
+    font-size: clamp(17px, 2.2vw, 21px);
+  }
+  .scroller { scroll-snap-type: none; }
+  .sheet { min-height: 0; }
 }
 
 /* ---- HP dimiringkan (landscape): layar lebar tapi pendek ----
