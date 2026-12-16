@@ -36,8 +36,8 @@ const projectDetails = {
       category: "Project 02 · Platform Sponsorship Event Berbasis AI",
       description: "Platform berbasis AI yang menghubungkan penyelenggara event dengan sponsor, dibangun bersama sebagai project tim kampus."
     },
-    category: 'Project 02 · AI-Powered Event Sponsorship Platform',
-    description: 'An AI-powered platform that connects event organizers with sponsors, built collaboratively as a campus team project.',
+    category: 'Project 02 · AI Powered Event Sponsorship Platform',
+    description: 'An AI powered platform that connects event organizers with sponsors, built collaboratively as a campus team project.',
     github: 'https://github.com/jeremzhg/LetsMeet',
     images: [
       'images/project2-1.png',
@@ -57,7 +57,7 @@ const projectDetails = {
       category: "Project 03 · Aplikasi Monitoring Media Lintas Platform",
       description: "Aplikasi untuk memantau media dari berbagai platform dalam satu tempat, dibangun bersama sebagai project tim kampus."
     },
-    category: 'Project 03 · Cross-Platform Media Monitoring App',
+    category: 'Project 03 · Cross Platform Media Monitoring App',
     description: 'An application for monitoring media across multiple platforms in one place, built collaboratively as a campus team project.',
     github: 'https://github.com/Agerbav/mediaVault',
     images: [
@@ -80,7 +80,7 @@ const projectDetails = {
     },
     category: 'Project 04 · Used Car Showroom Web App',
     github: 'https://github.com/jemimaa10/Jual-beli-mobil',
-    description: 'A web app for a used car showroom that covers both sides of the business. Buyers browse a car marketplace with detailed filters, inspection reports, a credit simulator, and test drive booking. Sellers get an instant price estimate and a 3-step sell or trade-in form. Behind it is a showroom panel for car stock, sales processing (cash, transfer, or credit with trade-in), an accessories and service POS with thermal receipts, and a dashboard with sales reports and CSV export. Built with React 18, Vite, Tailwind CSS, and Motion. All data is saved in localStorage, so it runs without a back-end.',
+    description: 'A web app for a used car showroom that covers both sides of the business. Buyers browse a car marketplace with detailed filters, inspection reports, a credit simulator, and test drive booking. Sellers get an instant price estimate and a 3 step sell or trade in form. Behind it is a showroom panel for car stock, sales processing (cash, transfer, or credit with trade in), an accessories and service POS with thermal receipts, and a dashboard with sales reports and CSV export. Built with React 18, Vite, Tailwind CSS, and Motion. All data is saved in localStorage, so it runs without a back end.',
     images: [
       'images/project4-1.png',
       'images/project4-2.png',
@@ -101,7 +101,7 @@ const projectDetails = {
     },
     category: 'Project 05 · Mobile Marketplace App',
     github: 'https://github.com/jemimaa10/HonkaiStarRetail',
-    description: 'A Honkai: Star Rail themed marketplace app for in-game items such as Light Cones, Relics, materials, and currency. Users sign in with email or Google, browse the market, add items to a cart, and check out with an in-app credit wallet that can be topped up; purchased items go to their inventory. Admins get a separate panel to add, edit, and delete products and manage stock. Built with a Flutter front-end (Provider) and a Node.js + Express.js REST API on MySQL, with JWT authentication, bcrypt password hashing, Google OAuth, and role-based access for admins and users.',
+    description: 'A Honkai: Star Rail themed marketplace app for in game items such as Light Cones, Relics, materials, and currency. Users sign in with email or Google, browse the market, add items to a cart, and check out with an in app credit wallet that can be topped up; purchased items go to their inventory. Admins get a separate panel to add, edit, and delete products and manage stock. Built with a Flutter front end (Provider) and a Node.js + Express.js REST API on MySQL, with JWT authentication, bcrypt password hashing, Google OAuth, and role based access for admins and users.',
     images: [
       'images/project5-1.png',
       'images/project5-2.png',
@@ -123,7 +123,7 @@ const projectDetails = {
     },
     category: 'Project 06 · Company Website & Product Catalog',
     github: 'https://github.com/jemimaa10/PrimaJayaTeknik',
-    description: 'A freelance company website for Prima Jaya Teknik, a distributor of industrial packing and gasket products in Jakarta. It has a bilingual (Indonesian and English) product catalog with more than 130 product pages grouped into Gasket and Gland Packing, product search, an about page, and a contact page with WhatsApp, phone, and email links. The back-end is built with ASP.NET Core (.NET 10) and SQLite: contact form messages are stored and forwarded by email over SMTP, contact clicks and page views are recorded as leads, and the contact and lead endpoints are rate limited.\n\n📌 Note: I built the entire website from scratch, including the design, front-end, and back-end. Deployment and hosting were handled by the client.',
+    description: 'A freelance company website for Prima Jaya Teknik, a distributor of industrial packing and gasket products in Jakarta. It has a bilingual (Indonesian and English) product catalog with more than 130 product pages grouped into Gasket and Gland Packing, product search, an about page, and a contact page with WhatsApp, phone, and email links. The back end is built with ASP.NET Core (.NET 10) and SQLite: contact form messages are stored and forwarded by email over SMTP, contact clicks and page views are recorded as leads, and the contact and lead endpoints are rate limited.\n\n📌 Note: I built the entire website from scratch, including the design, front end, and back end. Deployment and hosting were handled by the client.',
     images: [
       'images/project6-1.png',
       'images/project6-2.png',
@@ -146,7 +146,7 @@ const projectDetails = {
     },
     category: 'Project 07 · Group Study Planner & Habit Tracker',
     github: 'https://github.com/jemimaa10/IPtasK',
-    description: 'A group study planner and habit tracker where every task needs proof. The group leader assigns missions with deadlines, which can repeat daily or weekly for habits, or lets Gemini AI split the job fairly with staggered deadlines. Members upload proof of their work, and the other members review it by pressing Checked or Revision; a mission is only verified once everyone has checked it. Users get reminders before deadlines, and if someone misses a deadline or forgets to review, the IPtasK Bot automatically posts a confession in the group feed, with an AI-written roast caption. Each group also has a real-time chat and a member list. Built with Node.js, Express, Socket.IO, and SQLite (node:sqlite), with a vanilla JavaScript single-page app and the Gemini API.',
+    description: 'A group study planner and habit tracker where every task needs proof. The group leader assigns missions with deadlines, which can repeat daily or weekly for habits, or lets Gemini AI split the job fairly with staggered deadlines. Members upload proof of their work, and the other members review it by pressing Checked or Revision; a mission is only verified once everyone has checked it. Users get reminders before deadlines, and if someone misses a deadline or forgets to review, the IPtasK Bot automatically posts a confession in the group feed, with an AI written roast caption. Each group also has a real time chat and a member list. Built with Node.js, Express, Socket.IO, and SQLite (node:sqlite), with a vanilla JavaScript single page app and the Gemini API.',
     images: [
       'images/project7-6.png',
       'images/project7-1.png',
@@ -166,9 +166,9 @@ const projectDetails = {
       category: "Project 08 · Aplikasi Resep & Pantry Berbasis AI",
       description: "SmartPantry mengubah isi dapur menjadi mesin resep pintar. Arahkan kamera ke bahan makanan dan AI langsung mengenalinya, lalu menambahkannya ke pantry lengkap dengan kategori dan tanggal kedaluwarsa, atau bahan bisa ditambahkan secara manual. Aplikasi kemudian merekomendasikan resep yang bisa langsung dimasak, diurutkan berdasarkan kecocokan dengan bahan yang sudah ada, dengan persentase kecocokan di setiap kartu. Membuka resep akan menampilkan detail lengkap, pencari bahan pengganti untuk bahan yang kurang, dan panduan memasak interaktif langkah demi langkah dengan timer di setiap langkah. Dibangun sebagai aplikasi Android dengan Kotlin."
     },
-    category: 'Project 08 · AI-Powered Recipe & Pantry App',
+    category: 'Project 08 · AI Powered Recipe & Pantry App',
     github: 'https://github.com/jemimaa10/SmartPantry',
-    description: 'SmartPantry turns your pantry into a smart recipe engine. Point your camera at your ingredients and the AI identifies them instantly, adding them to your pantry with categories and expiry dates, or you can add them manually. The app then recommends recipes you can cook right now, ranked by how well they match what you already have, with a match percentage on each card. Opening a recipe shows the full details, a smart substitution finder for missing ingredients, and an interactive step-by-step cooking guide with per-step timers. Built as an Android app in Kotlin.',
+    description: 'SmartPantry turns your pantry into a smart recipe engine. Point your camera at your ingredients and the AI identifies them instantly, adding them to your pantry with categories and expiry dates, or you can add them manually. The app then recommends recipes you can cook right now, ranked by how well they match what you already have, with a match percentage on each card. Opening a recipe shows the full details, a smart substitution finder for missing ingredients, and an interactive step by step cooking guide with a timer for each step. Built as an Android app in Kotlin.',
     images: [
       'images/project8-1.png',
       'images/project8-2.png',
@@ -180,15 +180,15 @@ const projectDetails = {
   'proj-9': {
     title: 'TicTacToe',
     platforms: ['web'],
-    summary: "An unbeatable tic-tac-toe game.",
+    summary: "An unbeatable tic tac toe game.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
-      summary: "Game tic-tac-toe yang tidak bisa dikalahkan.",
+      summary: "Game tic tac toe yang tidak bisa dikalahkan.",
       category: "Project 09 · Game Web",
-      description: "Game tic-tac-toe berbasis web dengan mode 2 pemain dan lawan komputer. Level Hard menggunakan algoritma minimax sehingga AI tidak pernah kalah. Dibangun dengan React, TypeScript, dan Tailwind CSS, dengan logika game yang dipisah dari UI dan diuji menggunakan Vitest. Dibuat sebagai tugas seleksi magang."
+      description: "Game tic tac toe berbasis web dengan mode 2 pemain dan lawan komputer. Level Hard menggunakan algoritma minimax sehingga AI tidak pernah kalah. Dibangun dengan React, TypeScript, dan Tailwind CSS, dengan logika game yang dipisah dari UI dan diuji menggunakan Vitest. Dibuat sebagai tugas seleksi magang."
     },
     category: 'Project 09 · Web Game',
-    description: 'A web based tic-tac-toe game with a local two player mode and a mode against the computer. On Hard, the computer plays with the minimax algorithm, so it never loses. Built with React, TypeScript, and Tailwind CSS. The game logic is kept separate from the UI and tested with Vitest. Made as an internship assessment.',
+    description: 'A web based tic tac toe game with a local two player mode and a mode against the computer. On Hard, the computer plays with the minimax algorithm, so it never loses. Built with React, TypeScript, and Tailwind CSS. The game logic is kept separate from the UI and tested with Vitest. Made as an internship assessment.',
     github: 'https://github.com/jemimaa10/tic-tac-toe',
     site: 'https://tictactoe-jeremy.vercel.app/',
     images: [
