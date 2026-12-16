@@ -1,7 +1,7 @@
 // ===== Buku catatan: tab, daftar project, popup galeri =====
 // Data project ada di js/projects.js. Teks Indonesia di field `id` dipakai saat bahasa ID aktif (js/i18n.js).
 
-const PROJECT_ORDER = ['proj-6', 'proj-7', 'proj-9', 'proj-1', 'proj-2', 'proj-3', 'proj-4', 'proj-5', 'proj-8'];
+const PROJECT_ORDER = ['proj-10', 'proj-6', 'proj-7', 'proj-9', 'proj-1', 'proj-2', 'proj-3', 'proj-4', 'proj-5', 'proj-8'];
 
 const UI_TEXT = {
   en: { open: 'Open:', gallery: 'Gallery', visit: 'Site', live: 'live' },
