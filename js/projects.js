@@ -197,5 +197,28 @@ const projectDetails = {
       'images/project9-3.png',
       'images/project9-4.png'
     ]
+  },
+  'proj-10': {
+    title: 'SlideQuest',
+    platforms: ['web'],
+    summary: "Turning lecture slides into a browser game, with questions written by AI.",
+    site: 'https://slidequest.up.railway.app/',
+    thumb: 'images/project10-2.png',
+    // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
+    id: {
+      summary: "Mengubah slide kuliah menjadi game di browser, dengan soal yang dibuat AI.",
+      category: "Project 10 · Game Belajar Berbasis Web",
+      description: "Website tempat mahasiswa mengunggah slide kuliah (.pptx), lalu Gemini AI membuat istilah, urutan langkah, kelompok, dan soal pilihan ganda dari isi slide. Pengguna bisa mengecek dan memperbaiki hasilnya sebelum bermain. Game-nya berupa petualangan 2D di gedung kampus tiga lantai: pemain menjelajahi ruangan, naik eskalator antar lantai, dan menyelesaikan mini game di setiap komputer (mencocokkan istilah, mengurutkan langkah, memilah kartu ke kelompoknya, dan kuis). Setelah semua komputer selesai, Exam Hall terbuka untuk boss fight, lalu hasilnya tersimpan di riwayat pengguna lengkap dengan daftar slide yang perlu dipelajari lagi. Website dibangun dengan Laravel 12, login dengan akun atau Google, dan game dibuat dengan Godot 4 lalu diekspor ke web. Di-deploy di Railway dengan Docker."
+    },
+    category: 'Project 10 · Web-Based Learning Game',
+    description: 'A website where students upload their lecture slides (.pptx) and Gemini AI turns them into terms, ordered steps, groups, and multiple-choice questions, which they can check and fix before playing. The game is a 2D adventure in a three-storey campus building: players explore the rooms, ride escalators between floors, and clear a mini game at each computer (matching terms, ordering steps, sorting cards into groups, and quizzes). Once every computer is done, the Exam Hall opens for a boss fight, and the result is saved to the user\'s history with a list of slides to review. The website is built with Laravel 12, with sign-in by account or Google, and the game is made in Godot 4 and exported to the web. Deployed on Railway with Docker.',
+    github: 'https://github.com/jemimaa10/SlideQuest',
+    images: [
+      'images/project10-1.png',
+      'images/project10-2.png',
+      'images/project10-3.png',
+      'images/project10-4.png',
+      'images/project10-5.png'
+    ]
   }
 };
