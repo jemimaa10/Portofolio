@@ -157,18 +157,18 @@ const projectDetails = {
     ]
   },
   'proj-8': {
-    title: 'SmartPantry',
+    title: 'Tastie',
     platforms: ['mobile'],
     summary: "Scan ingredients with your camera, let AI identify them, then get recipes ranked by what you already have.",
     // versi Indonesia (dipakai saat bahasa ID aktif, lihat js/i18n.js)
     id: {
       summary: "Scan bahan makanan dengan kamera, biarkan AI mengenalinya, lalu dapatkan resep yang diurutkan berdasarkan bahan yang sudah ada.",
       category: "Project 08 · Aplikasi Resep & Pantry Berbasis AI",
-      description: "SmartPantry mengubah isi dapur menjadi mesin resep pintar. Arahkan kamera ke bahan makanan dan AI langsung mengenalinya, lalu menambahkannya ke pantry lengkap dengan kategori dan tanggal kedaluwarsa, atau bahan bisa ditambahkan secara manual. Aplikasi kemudian merekomendasikan resep yang bisa langsung dimasak, diurutkan berdasarkan kecocokan dengan bahan yang sudah ada, dengan persentase kecocokan di setiap kartu. Membuka resep akan menampilkan detail lengkap, pencari bahan pengganti untuk bahan yang kurang, dan panduan memasak interaktif langkah demi langkah dengan timer di setiap langkah. Dibangun sebagai aplikasi Android dengan Kotlin."
+      description: "Tastie mengubah isi dapur menjadi mesin resep pintar. Arahkan kamera ke bahan makanan dan AI langsung mengenalinya, lalu menambahkannya ke pantry lengkap dengan kategori dan tanggal kedaluwarsa, atau bahan bisa ditambahkan secara manual. Aplikasi kemudian merekomendasikan resep yang bisa langsung dimasak, diurutkan berdasarkan kecocokan dengan bahan yang sudah ada, dengan persentase kecocokan di setiap kartu. Membuka resep akan menampilkan detail lengkap, pencari bahan pengganti untuk bahan yang kurang, dan panduan memasak interaktif langkah demi langkah dengan timer di setiap langkah. Dibangun sebagai aplikasi Android dengan Kotlin."
     },
     category: 'Project 08 · AI Powered Recipe & Pantry App',
     github: 'https://github.com/jemimaa10/SmartPantry',
-    description: 'SmartPantry turns your pantry into a smart recipe engine. Point your camera at your ingredients and the AI identifies them instantly, adding them to your pantry with categories and expiry dates, or you can add them manually. The app then recommends recipes you can cook right now, ranked by how well they match what you already have, with a match percentage on each card. Opening a recipe shows the full details, a smart substitution finder for missing ingredients, and an interactive step by step cooking guide with a timer for each step. Built as an Android app in Kotlin.',
+    description: 'Tastie turns your pantry into a smart recipe engine. Point your camera at your ingredients and the AI identifies them instantly, adding them to your pantry with categories and expiry dates, or you can add them manually. The app then recommends recipes you can cook right now, ranked by how well they match what you already have, with a match percentage on each card. Opening a recipe shows the full details, a smart substitution finder for missing ingredients, and an interactive step by step cooking guide with a timer for each step. Built as an Android app in Kotlin.',
     images: [
       'images/project8-1.png',
       'images/project8-2.png',
